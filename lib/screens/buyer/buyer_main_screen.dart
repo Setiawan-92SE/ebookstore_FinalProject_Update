@@ -5,6 +5,7 @@ import 'buyer_home_screen.dart';
 import 'buyer_catalog_screen.dart';
 import 'buyer_cart_screen.dart';
 import 'buyer_profile_screen.dart';
+import '../../../core/theme/app_colors.dart';
 
 /// BuyerMainScreen — shell navbar buyer
 /// Path: lib/screens/buyer/buyer_main_screen.dart
@@ -18,23 +19,30 @@ class BuyerMainScreen extends StatefulWidget {
 
 class _BuyerMainScreenState extends State<BuyerMainScreen> {
   int _idx = 0;
+  int _cartRefreshKey = 0;
 
-  late final List<Widget> _screens;
+  late List<Widget> _screens;
 
   @override
   void initState() {
     super.initState();
+    _buildScreens();
+    SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
+        statusBarColor: Colors.transparent,
+        statusBarIconBrightness: Brightness.light));
+  }
+
+  void _buildScreens() {
     _screens = [
       BuyerHomeScreen(
           currentUser: widget.currentUser,
           onTabChange: (i) => setState(() => _idx = i)),
       BuyerCatalogScreen(currentUser: widget.currentUser),
-      BuyerCartScreen(currentUser: widget.currentUser),
+      BuyerCartScreen(
+          key: ValueKey('cart_$_cartRefreshKey'),
+          currentUser: widget.currentUser),
       BuyerProfileScreen(currentUser: widget.currentUser),
     ];
-    SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
-        statusBarColor: Colors.transparent,
-        statusBarIconBrightness: Brightness.light));
   }
 
   @override
@@ -42,26 +50,34 @@ class _BuyerMainScreenState extends State<BuyerMainScreen> {
     return Scaffold(
       body: IndexedStack(index: _idx, children: _screens),
       bottomNavigationBar: NavigationBar(
-        backgroundColor: const Color(0xFF0F0F0F),
-        indicatorColor: const Color(0xFFB8973A).withValues(alpha: 0.2),
+        backgroundColor: AppColors.inkDeep,
+        indicatorColor: AppColors.goldBright.withOpacity(0.2),
         selectedIndex: _idx,
-        onDestinationSelected: (i) => setState(() => _idx = i),
+        onDestinationSelected: (i) {
+          setState(() {
+            if (i == 2) {
+              _cartRefreshKey++;
+              _buildScreens();
+            }
+            _idx = i;
+          });
+        },
         destinations: const [
           NavigationDestination(
               icon: Icon(Icons.home_outlined),
-              selectedIcon: Icon(Icons.home, color: Color(0xFFB8973A)),
+              selectedIcon: Icon(Icons.home, color: AppColors.goldBright),
               label: 'Home'),
           NavigationDestination(
               icon: Icon(Icons.grid_view_outlined),
-              selectedIcon: Icon(Icons.grid_view, color: Color(0xFFB8973A)),
+              selectedIcon: Icon(Icons.grid_view, color: AppColors.goldBright),
               label: 'Katalog'),
           NavigationDestination(
               icon: Icon(Icons.shopping_cart_outlined),
-              selectedIcon: Icon(Icons.shopping_cart, color: Color(0xFFB8973A)),
+              selectedIcon: Icon(Icons.shopping_cart, color: AppColors.goldBright),
               label: 'Keranjang'),
           NavigationDestination(
               icon: Icon(Icons.person_outline),
-              selectedIcon: Icon(Icons.person, color: Color(0xFFB8973A)),
+              selectedIcon: Icon(Icons.person, color: AppColors.goldBright),
               label: 'Profil'),
         ],
       ),

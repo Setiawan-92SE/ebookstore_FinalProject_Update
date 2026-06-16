@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import '../core/theme/app_colors.dart';
+import '../core/theme/app_spacing.dart';
+import '../core/theme/app_shape.dart';
 import 'admin/admin_login_screen.dart';
 import 'seller/seller_auth_screen.dart';
 import 'buyer/buyer_auth_screen.dart';
@@ -40,7 +43,7 @@ class _WelcomeScreenState extends State<WelcomeScreen>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF0F0F0F),
+      backgroundColor: AppColors.inkDeep,
       body: Stack(
         children: [
           // Background decorative circles
@@ -52,7 +55,7 @@ class _WelcomeScreenState extends State<WelcomeScreen>
               height: 300,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: const Color(0xFFB8973A).withValues(alpha: 0.06),
+                color: AppColors.goldBright.withOpacity(0.06),
               ),
             ),
           ),
@@ -64,7 +67,7 @@ class _WelcomeScreenState extends State<WelcomeScreen>
               height: 250,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: const Color(0xFFB8973A).withValues(alpha: 0.04),
+                color: AppColors.goldBright.withOpacity(0.04),
               ),
             ),
           ),
@@ -89,17 +92,17 @@ class _WelcomeScreenState extends State<WelcomeScreen>
                             height: 72,
                             decoration: BoxDecoration(
                               color:
-                                  const Color(0xFFB8973A).withValues(alpha: 0.15),
+                                  AppColors.goldBright.withOpacity(0.15),
                               borderRadius: BorderRadius.circular(20),
                               border: Border.all(
                                 color:
-                                    const Color(0xFFB8973A).withValues(alpha: 0.3),
+                                    AppColors.goldBright.withOpacity(0.3),
                                 width: 1.5,
                               ),
                             ),
                             child: const Icon(
                               Icons.auto_stories,
-                              color: Color(0xFFB8973A),
+                              color: AppColors.goldBright,
                               size: 36,
                             ),
                           ),
@@ -107,7 +110,7 @@ class _WelcomeScreenState extends State<WelcomeScreen>
                           const Text(
                             'E-BookStore',
                             style: TextStyle(
-                              color: Colors.white,
+                              color: AppColors.textPrimary,
                               fontSize: 36,
                               fontWeight: FontWeight.w700,
                               letterSpacing: -0.5,
@@ -117,12 +120,12 @@ class _WelcomeScreenState extends State<WelcomeScreen>
                           Text(
                             'Platform jual-beli buku digital\nuntuk semua kalangan.',
                             style: TextStyle(
-                              color: Colors.white.withValues(alpha: 0.5),
+                              color: AppColors.textPrimary.withOpacity(0.5),
                               fontSize: 16,
                               height: 1.6,
                             ),
                           ),
-                          const SizedBox(height: 32),
+                          SizedBox(height: AppSpacing.xxl),
                           // Role selection cards
                           _RoleCard(
                             icon: Icons.admin_panel_settings_outlined,
@@ -190,17 +193,17 @@ class _RoleCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: const Color(0xFF1A1A1A),
-      borderRadius: BorderRadius.circular(16),
+      color: AppColors.inkSurface,
+      borderRadius: BorderRadius.circular(AppShape.soft),
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(AppShape.soft),
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(AppShape.soft),
             border: Border.all(
-              color: const Color(0xFFB8973A).withValues(alpha: 0.15),
+              color: AppColors.goldBright.withOpacity(0.15),
               width: 1,
             ),
           ),
@@ -210,20 +213,20 @@ class _RoleCard extends StatelessWidget {
                 width: 48,
                 height: 48,
                 decoration: BoxDecoration(
-                  color: const Color(0xFFB8973A).withValues(alpha: 0.12),
-                  borderRadius: BorderRadius.circular(12),
+                  color: AppColors.goldBright.withOpacity(0.12),
+                  borderRadius: BorderRadius.circular(AppShape.soft),
                 ),
-                child: Icon(icon, color: const Color(0xFFB8973A), size: 24),
+                child: Icon(icon, color: AppColors.goldBright, size: 24),
               ),
-              const SizedBox(width: 16),
+              SizedBox(width: AppSpacing.lg),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
                       title,
-                      style: const TextStyle(
-                        color: Colors.white,
+                      style: TextStyle(
+                        color: AppColors.textPrimary,
                         fontSize: 16,
                         fontWeight: FontWeight.w600,
                       ),
@@ -232,7 +235,7 @@ class _RoleCard extends StatelessWidget {
                     Text(
                       subtitle,
                       style: TextStyle(
-                        color: Colors.white.withValues(alpha: 0.45),
+                        color: AppColors.textPrimary.withOpacity(0.45),
                         fontSize: 13,
                       ),
                     ),
@@ -241,7 +244,7 @@ class _RoleCard extends StatelessWidget {
               ),
               Icon(
                 Icons.arrow_forward_ios,
-                color: Colors.white.withValues(alpha: 0.25),
+                color: AppColors.textPrimary.withOpacity(0.25),
                 size: 16,
               ),
             ],

@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../models/book.dart';
 import '../viewmodels/book_form_viewmodel.dart';
+import '../core/theme/app_colors.dart';
+import '../core/theme/app_shape.dart';
 
 /// Layar Form Buku — digunakan untuk Tambah & Ubah data
 /// Setara dengan tampilan input di slide "Insert Data Baru" & "Ubah Data"
@@ -69,7 +71,7 @@ class _BookFormScreenState extends State<BookFormScreen> {
     super.dispose();
   }
 
-  // ─── Simpan / Ubah Data ───────────────────────────────────────────────────
+  // --- Simpan / Ubah Data ---
   Future<void> _simpanData() async {
     if (!_formKey.currentState!.validate()) return;
 
@@ -103,25 +105,25 @@ class _BookFormScreenState extends State<BookFormScreen> {
     }
   }
 
-  // ─── Hapus Data ───────────────────────────────────────────────────────────
+  // --- Hapus Data ---
   Future<void> _hapusData() async {
     final konfirmasi = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        backgroundColor: const Color(0xFF1A1A1A),
-        title: const Text('Hapus Buku', style: TextStyle(color: Colors.white)),
+        backgroundColor: AppColors.inkSurface,
+        title: const Text('Hapus Buku', style: TextStyle(color: AppColors.textPrimary)),
         content: Text(
           'Yakin ingin menghapus "${widget.book!.judul}"?',
-          style: const TextStyle(color: Colors.white70),
+          style: const TextStyle(color: AppColors.textPrimary),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('Batal', style: TextStyle(color: Colors.grey)),
+            child: const Text('Batal', style: TextStyle(color: AppColors.textSecondary)),
           ),
           ElevatedButton(
             onPressed: () => Navigator.pop(ctx, true),
-            style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
+            style: ElevatedButton.styleFrom(backgroundColor: AppColors.error),
             child: const Text('Hapus'),
           ),
         ],
@@ -147,9 +149,9 @@ class _BookFormScreenState extends State<BookFormScreen> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(message),
-        backgroundColor: isSuccess ? const Color(0xFFB8973A) : Colors.red,
+        backgroundColor: isSuccess ? AppColors.goldBright : AppColors.error,
         behavior: SnackBarBehavior.floating,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+        shape: RoundedRectangleBorder(borderRadius: AppShape.buttonRadius),
       ),
     );
   }
@@ -160,10 +162,10 @@ class _BookFormScreenState extends State<BookFormScreen> {
       listenable: _viewModel,
       builder: (context, _) {
         return Scaffold(
-          backgroundColor: const Color(0xFF0F0F0F),
+          backgroundColor: AppColors.inkDeep,
           appBar: AppBar(
-            backgroundColor: const Color(0xFF0F0F0F),
-            foregroundColor: Colors.white,
+            backgroundColor: AppColors.inkDeep,
+            foregroundColor: AppColors.textPrimary,
             title: Text(
               _isEditMode ? 'Ubah Buku' : 'Tambah Buku',
               style: const TextStyle(
@@ -175,7 +177,7 @@ class _BookFormScreenState extends State<BookFormScreen> {
             actions: [
               if (_isEditMode)
                 IconButton(
-                  icon: const Icon(Icons.delete_outline, color: Colors.redAccent),
+                  icon: const Icon(Icons.delete_outline, color: AppColors.error),
                   onPressed: _viewModel.isLoading ? null : _hapusData,
                   tooltip: 'Hapus Buku',
                 ),
@@ -183,7 +185,7 @@ class _BookFormScreenState extends State<BookFormScreen> {
           ),
           body: _viewModel.isLoading
               ? const Center(
-                  child: CircularProgressIndicator(color: Color(0xFFB8973A)),
+                  child: CircularProgressIndicator(color: AppColors.goldBright),
                 )
               : SingleChildScrollView(
                   padding: EdgeInsets.fromLTRB(20, 20, 20, 20 + MediaQuery.of(context).viewInsets.bottom),
@@ -255,10 +257,10 @@ class _BookFormScreenState extends State<BookFormScreen> {
                           child: ElevatedButton(
                             onPressed: _simpanData,
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: const Color(0xFFB8973A),
-                              foregroundColor: Colors.black,
+                              backgroundColor: AppColors.goldBright,
+                              foregroundColor: AppColors.inkDeep,
                               shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(10),
+                                borderRadius: AppShape.inputRadius,
                               ),
                             ),
                             child: Text(
@@ -280,10 +282,10 @@ class _BookFormScreenState extends State<BookFormScreen> {
                           child: OutlinedButton(
                             onPressed: () => Navigator.pop(context, false),
                             style: OutlinedButton.styleFrom(
-                              foregroundColor: Colors.white,
-                              side: const BorderSide(color: Colors.white30),
+                              foregroundColor: AppColors.textPrimary,
+                              side: const BorderSide(color: AppColors.textSecondary),
                               shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(10),
+                                borderRadius: AppShape.inputRadius,
                               ),
                             ),
                             child: const Text(
@@ -312,7 +314,7 @@ class _BookFormScreenState extends State<BookFormScreen> {
       child: Text(
         text,
         style: const TextStyle(
-          color: Color(0xFFB8973A),
+          color: AppColors.goldBright,
           fontSize: 13,
           fontWeight: FontWeight.w600,
           letterSpacing: 0.8,
@@ -335,23 +337,23 @@ class _BookFormScreenState extends State<BookFormScreen> {
       keyboardType: keyboardType,
       inputFormatters: inputFormatters,
       maxLines: maxLines,
-      style: const TextStyle(color: Colors.white),
+      style: const TextStyle(color: AppColors.textPrimary),
       decoration: InputDecoration(
         hintText: hint,
-        hintStyle: const TextStyle(color: Colors.white38),
+        hintStyle: const TextStyle(color: AppColors.textSecondary),
         filled: true,
         fillColor: const Color(0xFF1E1E1E),
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: AppShape.inputRadius,
           borderSide: BorderSide.none,
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(10),
-          borderSide: const BorderSide(color: Color(0xFFB8973A), width: 1.5),
+          borderRadius: AppShape.inputRadius,
+          borderSide: const BorderSide(color: AppColors.goldBright, width: 1.5),
         ),
         errorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(10),
-          borderSide: const BorderSide(color: Colors.redAccent),
+          borderRadius: AppShape.inputRadius,
+          borderSide: const BorderSide(color: AppColors.error),
         ),
         contentPadding: const EdgeInsets.symmetric(
           horizontal: 16,
@@ -366,15 +368,15 @@ class _BookFormScreenState extends State<BookFormScreen> {
       padding: const EdgeInsets.symmetric(horizontal: 16),
       decoration: BoxDecoration(
         color: const Color(0xFF1E1E1E),
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: AppShape.inputRadius,
       ),
       child: DropdownButtonHideUnderline(
         child: DropdownButton<String>(
           value: _selectedKategori,
           isExpanded: true,
           dropdownColor: const Color(0xFF1E1E1E),
-          style: const TextStyle(color: Colors.white),
-          icon: const Icon(Icons.keyboard_arrow_down, color: Color(0xFFB8973A)),
+          style: const TextStyle(color: AppColors.textPrimary),
+          icon: const Icon(Icons.keyboard_arrow_down, color: AppColors.goldBright),
           items: _kategoriList
               .map((k) => DropdownMenuItem(value: k, child: Text(k)))
               .toList(),

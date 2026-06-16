@@ -1,6 +1,15 @@
 import 'package:flutter/material.dart';
 import '../../models/user.dart';
 import '../welcome_screen.dart';
+import '../shared/edit_profile_screen.dart';
+import '../shared/notifications_screen.dart';
+import '../shared/help_screen.dart';
+import '../shared/about_app_screen.dart';
+import 'store_info_screen.dart';
+import 'bank_account_screen.dart';
+import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_spacing.dart';
+import '../../../core/theme/app_shape.dart';
 
 /// SellerProfileScreen — Profil Seller
 /// Path: lib/screens/seller/seller_profile_screen.dart
@@ -11,17 +20,17 @@ class SellerProfileScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF0F0F0F),
+      backgroundColor: AppColors.inkDeep,
       body: SafeArea(
           child: ListView(
-              padding: const EdgeInsets.fromLTRB(24, 24, 24, 40),
+              padding: const EdgeInsets.fromLTRB(AppSpacing.xxl, AppSpacing.xxl, AppSpacing.xxl, 40),
               children: [
             const Text('Profil',
                 style: TextStyle(
-                    color: Colors.white,
+                    color: AppColors.textPrimary,
                     fontSize: 24,
                     fontWeight: FontWeight.w700)),
-            const SizedBox(height: 28),
+            const SizedBox(height: AppSpacing.xxl),
             // Avatar
             Center(
                 child: Column(children: [
@@ -31,11 +40,11 @@ class SellerProfileScreen extends StatelessWidget {
                     height: 90,
                     decoration: BoxDecoration(
                         shape: BoxShape.circle,
-                        color: const Color(0xFF1A1A1A),
+                        color: AppColors.inkSurface,
                         border: Border.all(
-                            color: const Color(0xFFB8973A), width: 2.5)),
+                            color: AppColors.goldBright, width: 2.5)),
                     child: const Icon(Icons.storefront,
-                        color: Color(0xFFB8973A), size: 44)),
+                        color: AppColors.goldBright, size: 44)),
                 Positioned(
                     bottom: 0,
                     right: 0,
@@ -43,55 +52,55 @@ class SellerProfileScreen extends StatelessWidget {
                         width: 26,
                         height: 26,
                         decoration: BoxDecoration(
-                            color: const Color(0xFFB8973A),
+                            color: AppColors.goldBright,
                             shape: BoxShape.circle,
                             border: Border.all(
-                                color: const Color(0xFF0F0F0F), width: 2)),
+                                color: AppColors.inkDeep, width: 2)),
                         child: const Icon(Icons.edit,
-                            color: Colors.black, size: 13))),
+                            color: AppColors.inkDeep, size: 13))),
               ]),
-              const SizedBox(height: 12),
+              const SizedBox(height: AppSpacing.md),
               Text(currentUser.nama,
                   style: const TextStyle(
-                      color: Colors.white,
+                      color: AppColors.textPrimary,
                       fontSize: 20,
                       fontWeight: FontWeight.w700)),
               const SizedBox(height: 4),
               Text(currentUser.email,
                   style: TextStyle(
-                      color: Colors.white.withValues(alpha: 0.4),
+                      color: AppColors.textPrimary.withOpacity(0.4),
                       fontSize: 13)),
-              const SizedBox(height: 10),
+              const SizedBox(height: AppSpacing.sm),
               Container(
                   padding:
                       const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
                   decoration: BoxDecoration(
-                      color: const Color(0xFFB8973A).withValues(alpha: 0.12),
+                      color: AppColors.goldBright.withOpacity(0.12),
                       borderRadius: BorderRadius.circular(20),
                       border: Border.all(
                           color:
-                              const Color(0xFFB8973A).withValues(alpha: 0.3))),
+                              AppColors.goldBright.withOpacity(0.3))),
                   child: const Row(mainAxisSize: MainAxisSize.min, children: [
                     Icon(Icons.storefront_outlined,
-                        color: Color(0xFFB8973A), size: 14),
+                        color: AppColors.goldBright, size: 14),
                     SizedBox(width: 6),
                     Text('Seller Terverifikasi',
                         style: TextStyle(
-                            color: Color(0xFFB8973A),
+                            color: AppColors.goldBright,
                             fontSize: 12,
                             fontWeight: FontWeight.w600)),
                   ])),
             ])),
-            const SizedBox(height: 24),
+            const SizedBox(height: AppSpacing.xxl),
             // Info card
             Container(
-                padding: const EdgeInsets.all(16),
+                padding: EdgeInsets.all(AppSpacing.lg),
                 decoration: BoxDecoration(
-                    color: const Color(0xFF1A1A1A),
+                    color: AppColors.inkSurface,
                     borderRadius: BorderRadius.circular(14),
                     border: Border.all(
                         color:
-                            const Color(0xFFB8973A).withValues(alpha: 0.12))),
+                            AppColors.goldBright.withOpacity(0.12))),
                 child: Column(children: [
                   _InfoRow(Icons.person_outline, 'Nama', currentUser.nama),
                   _Div(),
@@ -101,59 +110,88 @@ class SellerProfileScreen extends StatelessWidget {
                   _Div(),
                   _InfoRow(Icons.storefront_outlined, 'Role', 'Seller'),
                 ])),
-            const SizedBox(height: 24),
+            const SizedBox(height: AppSpacing.xxl),
             const _Lbl('Pengaturan Toko'),
-            const SizedBox(height: 10),
+            const SizedBox(height: AppSpacing.sm),
             _Tile(
-                icon: Icons.person_outline, label: 'Edit Profil', onTap: () {}),
+                icon: Icons.person_outline,
+                label: 'Edit Profil',
+                onTap: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (_) => EditProfileScreen(
+                            currentUser: currentUser)))),
             _Tile(
                 icon: Icons.storefront_outlined,
                 label: 'Informasi Toko',
-                onTap: () {}),
+                onTap: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (_) => StoreInfoScreen(
+                            currentUser: currentUser)))),
             _Tile(
                 icon: Icons.account_balance_outlined,
                 label: 'Rekening Bank',
-                onTap: () {}),
+                onTap: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (_) => BankAccountScreen(
+                            currentUser: currentUser)))),
             _Tile(
                 icon: Icons.notifications_outlined,
                 label: 'Notifikasi',
-                onTap: () {}),
-            const SizedBox(height: 20),
+                onTap: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (_) => const NotificationsScreen(
+                            role: 'seller')))),
+            const SizedBox(height: AppSpacing.xl),
             const _Lbl('Lainnya'),
-            const SizedBox(height: 10),
-            _Tile(icon: Icons.help_outline, label: 'Bantuan', onTap: () {}),
+            const SizedBox(height: AppSpacing.sm),
+            _Tile(
+                icon: Icons.help_outline,
+                label: 'Bantuan',
+                onTap: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (_) =>
+                            const HelpScreen(role: 'seller')))),
             _Tile(
                 icon: Icons.info_outline,
                 label: 'Tentang Aplikasi',
-                onTap: () {}),
+                onTap: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (_) =>
+                            const AboutAppScreen(role: 'seller')))),
             const SizedBox(height: 8),
             _Tile(
                 icon: Icons.logout,
                 label: 'Keluar',
-                iconColor: Colors.red,
-                labelColor: Colors.red,
+                iconColor: AppColors.error,
+                labelColor: AppColors.error,
                 showArrow: false,
                 onTap: () => showDialog(
                     context: context,
                     builder: (ctx) => AlertDialog(
-                            backgroundColor: const Color(0xFF1A1A1A),
+                            backgroundColor: AppColors.inkSurface,
                             title: const Text('Konfirmasi',
-                                style: TextStyle(color: Colors.white)),
+                                style: TextStyle(color: AppColors.textPrimary)),
                             content: const Text('Yakin ingin keluar?',
-                                style: TextStyle(color: Colors.white60)),
+                                style: TextStyle(color: AppColors.textPrimary)),
                             actions: [
                               TextButton(
                                   onPressed: () => Navigator.pop(ctx),
                                   child: const Text('Batal',
-                                      style: TextStyle(color: Colors.white54))),
+                                      style: TextStyle(color: AppColors.textSecondary))),
                               ElevatedButton(
                                   style: ElevatedButton.styleFrom(
-                                      backgroundColor: Colors.red,
-                                      foregroundColor: Colors.white,
+                                      backgroundColor: AppColors.error,
+                                      foregroundColor: AppColors.textPrimary,
                                       elevation: 0,
                                       shape: RoundedRectangleBorder(
                                           borderRadius:
-                                              BorderRadius.circular(8))),
+                                              AppShape.buttonRadius)),
                                   onPressed: () => Navigator.pushAndRemoveUntil(
                                       context,
                                       MaterialPageRoute(
@@ -173,17 +211,17 @@ class _InfoRow extends StatelessWidget {
   const _InfoRow(this.icon, this.label, this.value);
   @override
   Widget build(BuildContext context) => Padding(
-      padding: const EdgeInsets.symmetric(vertical: 10),
+      padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
       child: Row(children: [
-        Icon(icon, color: const Color(0xFFB8973A), size: 18),
-        const SizedBox(width: 12),
+        Icon(icon, color: AppColors.goldBright, size: 18),
+        const SizedBox(width: AppSpacing.md),
         Text(label,
             style: TextStyle(
-                color: Colors.white.withValues(alpha: 0.45), fontSize: 13)),
+                color: AppColors.textPrimary.withOpacity(0.45), fontSize: 13)),
         const Spacer(),
         Text(value,
             style: const TextStyle(
-                color: Colors.white,
+                color: AppColors.textPrimary,
                 fontSize: 13,
                 fontWeight: FontWeight.w500)),
       ]));
@@ -192,7 +230,7 @@ class _InfoRow extends StatelessWidget {
 class _Div extends StatelessWidget {
   @override
   Widget build(BuildContext context) =>
-      Divider(color: Colors.white.withValues(alpha: 0.06), height: 1);
+      Divider(color: AppColors.textPrimary.withOpacity(0.06), height: 1);
 }
 
 class _Lbl extends StatelessWidget {
@@ -201,7 +239,7 @@ class _Lbl extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Text(text,
       style: const TextStyle(
-          color: Colors.white60,
+          color: AppColors.textPrimary,
           fontSize: 12,
           fontWeight: FontWeight.w600,
           letterSpacing: 0.5));
@@ -217,34 +255,34 @@ class _Tile extends StatelessWidget {
       {required this.icon,
       required this.label,
       required this.onTap,
-      this.iconColor = const Color(0xFFB8973A),
-      this.labelColor = Colors.white,
+      this.iconColor = AppColors.goldBright,
+      this.labelColor = AppColors.textPrimary,
       this.showArrow = true});
   @override
   Widget build(BuildContext context) => Padding(
       padding: const EdgeInsets.only(bottom: 8),
       child: Material(
-          color: const Color(0xFF1A1A1A),
-          borderRadius: BorderRadius.circular(12),
+          color: AppColors.inkSurface,
+          borderRadius: AppShape.cardRadius,
           child: InkWell(
               onTap: onTap,
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: AppShape.cardRadius,
               child: Container(
                   padding:
-                      const EdgeInsets.symmetric(horizontal: 16, vertical: 15),
+                      const EdgeInsets.symmetric(horizontal: AppSpacing.lg, vertical: 15),
                   decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: AppShape.cardRadius,
                       border: Border.all(
                           color:
-                              const Color(0xFFB8973A).withValues(alpha: 0.1))),
+                              AppColors.goldBright.withOpacity(0.1))),
                   child: Row(children: [
                     Icon(icon, color: iconColor, size: 20),
-                    const SizedBox(width: 14),
+                    const SizedBox(width: AppSpacing.md),
                     Expanded(
                         child: Text(label,
                             style: TextStyle(color: labelColor, fontSize: 15))),
                     if (showArrow)
                       Icon(Icons.arrow_forward_ios,
-                          color: Colors.white.withValues(alpha: 0.2), size: 14),
+                          color: AppColors.textPrimary.withOpacity(0.2), size: 14),
                   ])))));
 }

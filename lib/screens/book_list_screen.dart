@@ -3,8 +3,11 @@ import '../models/book.dart';
 import '../viewmodels/book_list_viewmodel.dart';
 import 'book_form_screen.dart';
 import 'book_detail_screen.dart';
+import '../core/theme/app_colors.dart';
+import '../core/theme/app_spacing.dart';
+import '../core/theme/app_shape.dart';
 
-/// Layar Daftar Buku — menampilkan seluruh data dari database (Cursor → ListView)
+/// Layar Daftar Buku — menampilkan seluruh data dari database (Cursor -> ListView)
 /// Setara dengan tampilan tabel di slide "Tampilan Utama"
 class BookListScreen extends StatefulWidget {
   const BookListScreen({super.key});
@@ -42,7 +45,7 @@ class _BookListScreenState extends State<BookListScreen> {
     super.dispose();
   }
 
-  // ─── Navigasi ke form Tambah ──────────────────────────────────────────────
+  // --- Navigasi ke form Tambah ---
   Future<void> _tambahBuku() async {
     final result = await Navigator.push<bool>(
       context,
@@ -51,7 +54,7 @@ class _BookListScreenState extends State<BookListScreen> {
     if (result == true) _viewModel.loadBooks();
   }
 
-  // ─── Navigasi ke form Ubah ────────────────────────────────────────────────
+  // --- Navigasi ke form Ubah ---
   Future<void> _ubahBuku(Book book) async {
     final result = await Navigator.push<bool>(
       context,
@@ -60,25 +63,25 @@ class _BookListScreenState extends State<BookListScreen> {
     if (result == true) _viewModel.loadBooks();
   }
 
-  // ─── Hapus cepat via swipe ────────────────────────────────────────────────
+  // --- Hapus cepat via swipe ---
   Future<void> _hapusBuku(Book book) async {
     final konfirmasi = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        backgroundColor: const Color(0xFF1A1A1A),
-        title: const Text('Hapus Buku', style: TextStyle(color: Colors.white)),
+        backgroundColor: AppColors.inkSurface,
+        title: const Text('Hapus Buku', style: TextStyle(color: AppColors.textPrimary)),
         content: Text(
           'Hapus "${book.judul}"?',
-          style: const TextStyle(color: Colors.white70),
+          style: const TextStyle(color: AppColors.textPrimary),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('Batal', style: TextStyle(color: Colors.grey)),
+            child: const Text('Batal', style: TextStyle(color: AppColors.textSecondary)),
           ),
           ElevatedButton(
             onPressed: () => Navigator.pop(ctx, true),
-            style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
+            style: ElevatedButton.styleFrom(backgroundColor: AppColors.error),
             child: const Text('Hapus'),
           ),
         ],
@@ -95,9 +98,9 @@ class _BookListScreenState extends State<BookListScreen> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(msg),
-        backgroundColor: isSuccess ? const Color(0xFFB8973A) : Colors.red,
+        backgroundColor: isSuccess ? AppColors.goldBright : AppColors.error,
         behavior: SnackBarBehavior.floating,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+        shape: RoundedRectangleBorder(borderRadius: AppShape.buttonRadius),
       ),
     );
   }
@@ -108,7 +111,7 @@ class _BookListScreenState extends State<BookListScreen> {
       listenable: _viewModel,
       builder: (context, _) {
         return Scaffold(
-          backgroundColor: const Color(0xFF0F0F0F),
+          backgroundColor: AppColors.inkDeep,
           body: NestedScrollView(
             headerSliverBuilder: (context, innerBoxIsScrolled) => [
               _buildSliverAppBar(),
@@ -126,8 +129,8 @@ class _BookListScreenState extends State<BookListScreen> {
           ),
           floatingActionButton: FloatingActionButton.extended(
             onPressed: _tambahBuku,
-            backgroundColor: const Color(0xFFB8973A),
-            foregroundColor: Colors.black,
+            backgroundColor: AppColors.goldBright,
+            foregroundColor: AppColors.inkDeep,
             icon: const Icon(Icons.add),
             label: const Text(
               'Tambah Buku',
@@ -141,7 +144,7 @@ class _BookListScreenState extends State<BookListScreen> {
 
   SliverAppBar _buildSliverAppBar() {
     return SliverAppBar(
-      backgroundColor: const Color(0xFF0F0F0F),
+      backgroundColor: AppColors.inkDeep,
       expandedHeight: 120,
       floating: true,
       snap: true,
@@ -149,7 +152,7 @@ class _BookListScreenState extends State<BookListScreen> {
         title: const Text(
           'Katalog Buku',
           style: TextStyle(
-            color: Colors.white,
+            color: AppColors.textPrimary,
             fontFamily: 'serif',
             fontWeight: FontWeight.bold,
           ),
@@ -173,14 +176,14 @@ class _BookListScreenState extends State<BookListScreen> {
       child: TextField(
         controller: _searchCtrl,
         onChanged: (v) => _viewModel.setSearchKeyword(v),
-        style: const TextStyle(color: Colors.white),
+        style: const TextStyle(color: AppColors.textPrimary),
         decoration: InputDecoration(
           hintText: 'Cari judul buku atau penulis...',
-          hintStyle: const TextStyle(color: Colors.white38),
-          prefixIcon: const Icon(Icons.search, color: Color(0xFFB8973A)),
+          hintStyle: const TextStyle(color: AppColors.textSecondary),
+          prefixIcon: const Icon(Icons.search, color: AppColors.goldBright),
           suffixIcon: _searchCtrl.text.isNotEmpty
               ? IconButton(
-                  icon: const Icon(Icons.clear, color: Colors.white38),
+                  icon: const Icon(Icons.clear, color: AppColors.textSecondary),
                   onPressed: () {
                     _searchCtrl.clear();
                     _viewModel.setSearchKeyword('');
@@ -190,12 +193,12 @@ class _BookListScreenState extends State<BookListScreen> {
           filled: true,
           fillColor: const Color(0xFF1E1E1E),
           border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: AppShape.inputRadius,
             borderSide: BorderSide.none,
           ),
           focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(12),
-            borderSide: const BorderSide(color: Color(0xFFB8973A)),
+            borderRadius: AppShape.inputRadius,
+            borderSide: const BorderSide(color: AppColors.goldBright),
           ),
           contentPadding: const EdgeInsets.symmetric(vertical: 14),
         ),
@@ -219,7 +222,7 @@ class _BookListScreenState extends State<BookListScreen> {
               label: Text(
                 kategori,
                 style: TextStyle(
-                  color: isSelected ? Colors.black : Colors.white70,
+                  color: isSelected ? AppColors.inkDeep : AppColors.textPrimary,
                   fontSize: 12,
                   fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
                 ),
@@ -227,8 +230,8 @@ class _BookListScreenState extends State<BookListScreen> {
               selected: isSelected,
               onSelected: (_) => _viewModel.setSelectedKategori(kategori),
               backgroundColor: const Color(0xFF1E1E1E),
-              selectedColor: const Color(0xFFB8973A),
-              checkmarkColor: Colors.black,
+              selectedColor: AppColors.goldBright,
+              checkmarkColor: AppColors.inkDeep,
               side: BorderSide.none,
             ),
           );
@@ -240,7 +243,7 @@ class _BookListScreenState extends State<BookListScreen> {
   Widget _buildBookList() {
     if (_viewModel.isLoading) {
       return const Center(
-        child: CircularProgressIndicator(color: Color(0xFFB8973A)),
+        child: CircularProgressIndicator(color: AppColors.goldBright),
       );
     }
 
@@ -252,15 +255,15 @@ class _BookListScreenState extends State<BookListScreen> {
             const Icon(
               Icons.menu_book_outlined,
               size: 64,
-              color: Colors.white24,
+              color: AppColors.textDisabled,
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: AppSpacing.md),
             Text(
               _viewModel.books.isEmpty
                   ? 'Belum ada buku.\nTambahkan buku pertama Anda!'
                   : 'Tidak ada hasil untuk pencarian ini.',
               textAlign: TextAlign.center,
-              style: const TextStyle(color: Colors.white38, fontSize: 15),
+              style: const TextStyle(color: AppColors.textSecondary, fontSize: 15),
             ),
           ],
         ),
@@ -269,7 +272,7 @@ class _BookListScreenState extends State<BookListScreen> {
 
     return RefreshIndicator(
       onRefresh: _viewModel.loadBooks,
-      color: const Color(0xFFB8973A),
+      color: AppColors.goldBright,
       child: ListView.builder(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 100),
         itemCount: _viewModel.filteredBooks.length,
@@ -287,16 +290,16 @@ class _BookListScreenState extends State<BookListScreen> {
       background: Container(
         alignment: Alignment.centerRight,
         padding: const EdgeInsets.only(right: 20),
-        margin: const EdgeInsets.only(bottom: 12),
+        margin: const EdgeInsets.only(bottom: AppSpacing.md),
         decoration: BoxDecoration(
-          color: Colors.red.shade900,
-          borderRadius: BorderRadius.circular(12),
+          color: AppColors.error,
+          borderRadius: AppShape.cardRadius,
         ),
         child: const Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(Icons.delete, color: Colors.white),
-            Text('Hapus', style: TextStyle(color: Colors.white, fontSize: 12)),
+            Icon(Icons.delete, color: AppColors.textPrimary),
+            Text('Hapus', style: TextStyle(color: AppColors.textPrimary, fontSize: 12)),
           ],
         ),
       ),
@@ -312,11 +315,11 @@ class _BookListScreenState extends State<BookListScreen> {
           ),
         ),
         child: Container(
-          margin: const EdgeInsets.only(bottom: 12),
+          margin: const EdgeInsets.only(bottom: AppSpacing.md),
           decoration: BoxDecoration(
-            color: const Color(0xFF1A1A1A),
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: Colors.white10),
+            color: AppColors.inkSurface,
+            borderRadius: AppShape.cardRadius,
+            border: Border.all(color: AppColors.textPrimary.withOpacity(0.1)),
           ),
           child: Row(
             children: [
@@ -339,7 +342,7 @@ class _BookListScreenState extends State<BookListScreen> {
                   child: Text(
                     book.judul.substring(0, 1).toUpperCase(),
                     style: const TextStyle(
-                      color: Colors.white,
+                      color: AppColors.textPrimary,
                       fontSize: 28,
                       fontWeight: FontWeight.bold,
                       fontFamily: 'serif',
@@ -357,7 +360,7 @@ class _BookListScreenState extends State<BookListScreen> {
                       Text(
                         book.judul,
                         style: const TextStyle(
-                          color: Colors.white,
+                          color: AppColors.textPrimary,
                           fontSize: 15,
                           fontWeight: FontWeight.bold,
                         ),
@@ -368,7 +371,7 @@ class _BookListScreenState extends State<BookListScreen> {
                       Text(
                         book.penulis,
                         style: const TextStyle(
-                          color: Colors.white54,
+                          color: AppColors.textSecondary,
                           fontSize: 13,
                         ),
                       ),
@@ -381,16 +384,16 @@ class _BookListScreenState extends State<BookListScreen> {
                               vertical: 3,
                             ),
                             decoration: BoxDecoration(
-                              color: const Color(0xFFB8973A).withOpacity(0.15),
+                              color: AppColors.goldBright.withOpacity(0.15),
                               borderRadius: BorderRadius.circular(20),
                               border: Border.all(
-                                color: const Color(0xFFB8973A).withOpacity(0.3),
+                                color: AppColors.goldBright.withOpacity(0.3),
                               ),
                             ),
                             child: Text(
                               book.kategori,
                               style: const TextStyle(
-                                color: Color(0xFFB8973A),
+                                color: AppColors.goldBright,
                                 fontSize: 11,
                               ),
                             ),
@@ -399,7 +402,7 @@ class _BookListScreenState extends State<BookListScreen> {
                           Text(
                             'Rp ${book.harga.toStringAsFixed(0)}',
                             style: const TextStyle(
-                              color: Color(0xFFB8973A),
+                              color: AppColors.goldBright,
                               fontWeight: FontWeight.bold,
                               fontSize: 14,
                             ),
@@ -410,7 +413,7 @@ class _BookListScreenState extends State<BookListScreen> {
                       Text(
                         'Stok: ${book.stok}',
                         style: TextStyle(
-                          color: book.stok > 0 ? Colors.green : Colors.red,
+                          color: book.stok > 0 ? AppColors.success : AppColors.error,
                           fontSize: 12,
                         ),
                       ),
@@ -420,7 +423,7 @@ class _BookListScreenState extends State<BookListScreen> {
               ),
               // Tombol Edit
               IconButton(
-                icon: const Icon(Icons.edit_outlined, color: Colors.white38),
+                icon: const Icon(Icons.edit_outlined, color: AppColors.textSecondary),
                 onPressed: () => _ubahBuku(book),
               ),
             ],

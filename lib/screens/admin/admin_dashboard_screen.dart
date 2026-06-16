@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import '../../../core/theme/app_colors.dart';
 import '../../viewmodels/admin/admin_dashboard_viewmodel.dart';
 import '../../models/user.dart';
 
-/// AdminDashboardScreen — Laporan & Analitik Aplikasi
-/// Path: lib/screens/admin/admin_dashboard_screen.dart
+
 class AdminDashboardScreen extends StatefulWidget {
   final User currentUser;
   const AdminDashboardScreen({super.key, required this.currentUser});
@@ -16,7 +16,6 @@ class AdminDashboardScreen extends StatefulWidget {
 class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
   final _viewModel = AdminDashboardViewModel();
 
-  // Data dummy grafik bulanan (bisa diganti data nyata)
   final List<_ChartBar> _monthlyRevenue = const [
     _ChartBar('Jan', 850000),
     _ChartBar('Feb', 1200000),
@@ -41,16 +40,16 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF0F0F0F),
+      backgroundColor: AppColors.inkDeep,
       body: SafeArea(
         child: ListenableBuilder(
           listenable: _viewModel,
           builder: (context, _) => _viewModel.loading
               ? const Center(
-                  child: CircularProgressIndicator(color: Color(0xFFB8973A)))
+                  child: CircularProgressIndicator(color: AppColors.goldBright))
               : RefreshIndicator(
-                  color: const Color(0xFFB8973A),
-                  backgroundColor: const Color(0xFF1A1A1A),
+                  color: AppColors.goldBright,
+                  backgroundColor: AppColors.inkSurface,
                   onRefresh: _viewModel.load,
                   child: ListView(
                     padding: EdgeInsets.fromLTRB(20.w, 20.h, 20.w,
@@ -65,7 +64,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                                 Text(
                                   'Halo, ${widget.currentUser.nama.split(' ').first} 👋',
                                   style: TextStyle(
-                                      color: Colors.white,
+                                      color: AppColors.textPrimary,
                                       fontSize: 22.sp,
                                       fontWeight: FontWeight.w700),
                                 ),
@@ -74,7 +73,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                                   'Ringkasan platform hari ini',
                                   style: TextStyle(
                                       color:
-                                          Colors.white.withValues(alpha: 0.4),
+                                          AppColors.textPrimary.withOpacity(0.4),
                                       fontSize: 13.sp),
                                 ),
                               ]),
@@ -84,14 +83,14 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                           height: 44.w,
                           decoration: BoxDecoration(
                             color:
-                                const Color(0xFFB8973A).withValues(alpha: 0.12),
+                                AppColors.goldBright.withOpacity(0.12),
                             borderRadius: BorderRadius.circular(12.r),
                             border: Border.all(
-                                color: const Color(0xFFB8973A)
-                                    .withValues(alpha: 0.3)),
+                                color: AppColors.goldBright
+                                    .withOpacity(0.3)),
                           ),
                           child: Icon(Icons.admin_panel_settings,
-                              color: Color(0xFFB8973A), size: 22.sp),
+                              color: AppColors.goldBright, size: 22.sp),
                         ),
                       ]),
                       SizedBox(height: 24.h),
@@ -113,7 +112,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                             label: 'Total Buku',
                             value: '${_viewModel.stats['totalBooks'] ?? 0}',
                             icon: Icons.menu_book_outlined,
-                            color: const Color(0xFFB8973A),
+                            color: AppColors.goldBright,
                             sub:
                                 '${_viewModel.stats['approvedBooks'] ?? 0} aktif · ${_viewModel.stats['pendingBooks'] ?? 0} pending',
                           ),
@@ -121,7 +120,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                             label: 'Total Pesanan',
                             value: '${_viewModel.stats['totalOrders'] ?? 0}',
                             icon: Icons.receipt_long_outlined,
-                            color: Colors.green,
+                            color: AppColors.success,
                             sub: 'Semua status',
                           ),
                           _StatCardData(
@@ -201,7 +200,7 @@ class _SectionLabel extends StatelessWidget {
   Widget build(BuildContext context) => Text(
         text,
         style: TextStyle(
-            color: Colors.white, fontSize: 16.sp, fontWeight: FontWeight.w600),
+            color: AppColors.textPrimary, fontSize: 16.sp, fontWeight: FontWeight.w600),
       );
 }
 
@@ -294,10 +293,10 @@ class _StatCard extends StatelessWidget {
     return Container(
       padding: EdgeInsets.all(12.r),
       decoration: BoxDecoration(
-        color: const Color(0xFF1A1A1A),
+        color: AppColors.inkSurface,
         borderRadius: BorderRadius.circular(14.r),
         border:
-            Border.all(color: const Color(0xFFB8973A).withValues(alpha: 0.12)),
+            Border.all(color: AppColors.goldBright.withOpacity(0.12)),
       ),
       child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -314,7 +313,7 @@ class _StatCard extends StatelessWidget {
             SizedBox(height: 6.h),
             Text(value,
                 style: TextStyle(
-                    color: Colors.white,
+                    color: AppColors.textPrimary,
                     fontSize: valueFontSize,
                     fontWeight: FontWeight.w800),
                 maxLines: 1,
@@ -322,7 +321,7 @@ class _StatCard extends StatelessWidget {
             SizedBox(height: 2.h),
             Text(label,
                 style: TextStyle(
-                    color: const Color(0xFFB8973A),
+                    color: AppColors.goldBright,
                     fontSize: labelFontSize,
                     fontWeight: FontWeight.w600),
                 maxLines: 1,
@@ -330,7 +329,7 @@ class _StatCard extends StatelessWidget {
             SizedBox(height: 3.h),
             Text(sub,
                 style: TextStyle(
-                    color: Colors.white.withValues(alpha: 0.35),
+                    color: AppColors.textPrimary.withOpacity(0.35),
                     fontSize: subFontSize),
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis),
@@ -346,17 +345,17 @@ class _PendingAlert extends StatelessWidget {
   Widget build(BuildContext context) => Container(
         padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
         decoration: BoxDecoration(
-          color: Colors.orange.withValues(alpha: 0.1),
+          color: AppColors.warning.withOpacity(0.1),
           borderRadius: BorderRadius.circular(12.r),
-          border: Border.all(color: Colors.orange.withValues(alpha: 0.4)),
+          border: Border.all(color: AppColors.warning.withOpacity(0.4)),
         ),
         child: Row(children: [
-          Icon(Icons.warning_amber_rounded, color: Colors.orange, size: 22.sp),
+          Icon(Icons.warning_amber_rounded, color: AppColors.warning, size: 22.sp),
           SizedBox(width: 10.w),
           Expanded(
               child: Text(
             '$count buku menunggu persetujuan Anda di tab Daftar Buku.',
-            style: TextStyle(color: Colors.orange, fontSize: 13.sp),
+            style: TextStyle(color: AppColors.warning, fontSize: 13.sp),
           )),
         ]),
       );
@@ -372,10 +371,10 @@ class _BarChart extends StatelessWidget {
     return Container(
       padding: EdgeInsets.fromLTRB(16.w, 16.h, 16.w, 12.h),
       decoration: BoxDecoration(
-        color: const Color(0xFF1A1A1A),
+        color: AppColors.inkSurface,
         borderRadius: BorderRadius.circular(14.r),
         border:
-            Border.all(color: const Color(0xFFB8973A).withValues(alpha: 0.12)),
+            Border.all(color: AppColors.goldBright.withOpacity(0.12)),
       ),
       child: Column(children: [
         SizedBox(
@@ -391,7 +390,7 @@ class _BarChart extends StatelessWidget {
                   FittedBox(
                     child: Text(_fmtK(b.amount),
                         style: TextStyle(
-                            color: Color(0xFFB8973A),
+                            color: AppColors.goldBright,
                             fontSize: 9.sp,
                             fontWeight: FontWeight.w600)),
                   ),
@@ -405,7 +404,7 @@ class _BarChart extends StatelessWidget {
                       gradient: const LinearGradient(
                         begin: Alignment.bottomCenter,
                         end: Alignment.topCenter,
-                        colors: [Color(0xFFB8973A), Color(0xFFD4B85A)],
+                        colors: [AppColors.goldBright, Color(0xFFD4B85A)],
                       ),
                       borderRadius: BorderRadius.circular(5.r),
                     ),
@@ -421,7 +420,7 @@ class _BarChart extends StatelessWidget {
           children: bars
               .map((b) => Text(b.label,
                   style: TextStyle(
-                      color: Colors.white.withValues(alpha: 0.4),
+                      color: AppColors.textPrimary.withOpacity(0.4),
                       fontSize: 11.sp)))
               .toList(),
         ),
@@ -454,17 +453,17 @@ class _UserDistribution extends StatelessWidget {
     return Container(
       padding: EdgeInsets.all(16.r),
       decoration: BoxDecoration(
-        color: const Color(0xFF1A1A1A),
+        color: AppColors.inkSurface,
         borderRadius: BorderRadius.circular(14.r),
         border:
-            Border.all(color: const Color(0xFFB8973A).withValues(alpha: 0.12)),
+            Border.all(color: AppColors.goldBright.withOpacity(0.12)),
       ),
       child: Column(children: [
         Row(children: [
           _DistChip(
               label: 'Seller',
               count: totalSeller,
-              color: const Color(0xFFB8973A)),
+              color: AppColors.goldBright),
           const Spacer(),
           _DistChip(label: 'Buyer', count: totalBuyer, color: Colors.blue),
         ]),
@@ -474,7 +473,7 @@ class _UserDistribution extends StatelessWidget {
           child: Row(children: [
             Expanded(
               flex: (sellerRatio * 100).round(),
-              child: Container(height: 12.h, color: const Color(0xFFB8973A)),
+              child: Container(height: 12.h, color: AppColors.goldBright),
             ),
             Expanded(
               flex: ((1 - sellerRatio) * 100).round(),
@@ -518,16 +517,16 @@ class _BookStatusBar extends StatelessWidget {
     return Container(
       padding: EdgeInsets.all(16.r),
       decoration: BoxDecoration(
-        color: const Color(0xFF1A1A1A),
+        color: AppColors.inkSurface,
         borderRadius: BorderRadius.circular(14.r),
         border:
-            Border.all(color: const Color(0xFFB8973A).withValues(alpha: 0.12)),
+            Border.all(color: AppColors.goldBright.withOpacity(0.12)),
       ),
       child: Column(children: [
         Row(children: [
-          _StatusChip(label: 'Approved', count: approved, color: Colors.green),
+          _StatusChip(label: 'Approved', count: approved, color: AppColors.success),
           const Spacer(),
-          _StatusChip(label: 'Pending', count: pending, color: Colors.orange),
+          _StatusChip(label: 'Pending', count: pending, color: AppColors.warning),
         ]),
         SizedBox(height: 12.h),
         ClipRRect(
@@ -536,18 +535,18 @@ class _BookStatusBar extends StatelessWidget {
             if (approved > 0)
               Expanded(
                 flex: (approvedR * 100).round(),
-                child: Container(height: 12.h, color: Colors.green),
+                child: Container(height: 12.h, color: AppColors.success),
               ),
             if (pending > 0)
               Expanded(
                 flex: (pendingR * 100).round(),
-                child: Container(height: 12.h, color: Colors.orange),
+                child: Container(height: 12.h, color: AppColors.warning),
               ),
             if (approved == 0 && pending == 0)
               Expanded(
                   child: Container(
                       height: 12.h,
-                      color: Colors.white.withValues(alpha: 0.1))),
+                      color: AppColors.textPrimary.withOpacity(0.1))),
           ]),
         ),
       ]),
@@ -581,13 +580,13 @@ class _RecentOrderTile extends StatelessWidget {
   Color get _statusColor {
     switch (order['status']) {
       case 'pending':
-        return Colors.orange;
-      case 'diproses':
-        return Colors.blue;
+        return AppColors.warning;
+      case 'dikonfirmasi':
+        return Colors.teal;
       case 'selesai':
-        return Colors.green;
+        return AppColors.success;
       case 'dibatalkan':
-        return Colors.red;
+        return AppColors.error;
       default:
         return Colors.grey;
     }
@@ -597,20 +596,20 @@ class _RecentOrderTile extends StatelessWidget {
   Widget build(BuildContext context) => Container(
         padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 12.h),
         decoration: BoxDecoration(
-          color: const Color(0xFF1A1A1A),
+          color: AppColors.inkSurface,
           borderRadius: BorderRadius.circular(12.r),
           border:
-              Border.all(color: const Color(0xFFB8973A).withValues(alpha: 0.1)),
+              Border.all(color: AppColors.goldBright.withOpacity(0.1)),
         ),
         child: Row(children: [
           Container(
               width: 40.w,
               height: 40.w,
               decoration: BoxDecoration(
-                  color: const Color(0xFFB8973A).withValues(alpha: 0.1),
+                  color: AppColors.goldBright.withOpacity(0.1),
                   borderRadius: BorderRadius.circular(10.r)),
               child: Icon(Icons.receipt_outlined,
-                  color: Color(0xFFB8973A), size: 20.sp)),
+                  color: AppColors.goldBright, size: 20.sp)),
           SizedBox(width: 12.w),
           Expanded(
               child: Column(
@@ -618,14 +617,14 @@ class _RecentOrderTile extends StatelessWidget {
                   children: [
                 Text(order['book_judul'] ?? '-',
                     style: TextStyle(
-                        color: Colors.white,
+                        color: AppColors.textPrimary,
                         fontSize: 13.sp,
                         fontWeight: FontWeight.w600),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis),
                 Text(order['buyer_name'] ?? '-',
                     style: TextStyle(
-                        color: Colors.white.withValues(alpha: 0.4),
+                        color: AppColors.textPrimary.withOpacity(0.4),
                         fontSize: 11.sp)),
               ])),
           Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
@@ -642,7 +641,7 @@ class _RecentOrderTile extends StatelessWidget {
             SizedBox(height: 4.h),
             Text('Rp ${_fmt((order['total'] as num).toInt())}',
                 style: TextStyle(
-                    color: Colors.white,
+                    color: AppColors.textPrimary,
                     fontSize: 12.sp,
                     fontWeight: FontWeight.w600)),
           ]),
@@ -667,14 +666,14 @@ class _EmptyBox extends StatelessWidget {
   Widget build(BuildContext context) => Container(
         padding: EdgeInsets.all(24.r),
         decoration: BoxDecoration(
-            color: const Color(0xFF1A1A1A),
+            color: AppColors.inkSurface,
             borderRadius: BorderRadius.circular(12.r),
             border: Border.all(
-                color: const Color(0xFFB8973A).withValues(alpha: 0.1))),
+                color: AppColors.goldBright.withOpacity(0.1))),
         child: Center(
             child: Text(label,
                 style: TextStyle(
-                    color: Colors.white.withValues(alpha: 0.3),
+                    color: AppColors.textPrimary.withOpacity(0.3),
                     fontSize: 14.sp))),
       );
 }

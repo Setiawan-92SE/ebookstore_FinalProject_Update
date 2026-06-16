@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_spacing.dart';
+import '../../../core/theme/app_shape.dart';
 import '../../viewmodels/admin/admin_users_viewmodel.dart';
 import '../../models/user.dart';
 
@@ -47,23 +50,23 @@ class _AdminUsersScreenState extends State<AdminUsersScreen>
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        backgroundColor: const Color(0xFF1A1A1A),
+        backgroundColor: AppColors.inkSurface,
         title: Text('Hapus ${user.nama}?',
-            style: const TextStyle(color: Colors.white)),
+            style: const TextStyle(color: AppColors.textPrimary)),
         content: Text('Data pengguna ini akan dihapus permanen.',
-            style: TextStyle(color: Colors.white.withValues(alpha: 0.6))),
+            style: TextStyle(color: AppColors.textPrimary.withOpacity(0.6))),
         actions: [
           TextButton(
               onPressed: () => Navigator.pop(ctx, false),
               child:
-                  const Text('Batal', style: TextStyle(color: Colors.white54))),
+                  const Text('Batal', style: TextStyle(color: AppColors.textSecondary))),
           ElevatedButton(
               style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.red,
-                  foregroundColor: Colors.white,
+                  backgroundColor: AppColors.error,
+                  foregroundColor: AppColors.textPrimary,
                   elevation: 0,
                   shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(8))),
+                      borderRadius: AppShape.buttonRadius)),
               onPressed: () => Navigator.pop(ctx, true),
               child: const Text('Hapus')),
         ],
@@ -79,26 +82,26 @@ class _AdminUsersScreenState extends State<AdminUsersScreen>
   void _snack(String msg, {bool err = false}) =>
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         content: Text(msg),
-        backgroundColor: err ? Colors.red.shade700 : const Color(0xFFB8973A),
+        backgroundColor: err ? AppColors.error : AppColors.goldBright,
         behavior: SnackBarBehavior.floating,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+        shape: RoundedRectangleBorder(borderRadius: AppShape.inputRadius),
       ));
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF0F0F0F),
+      backgroundColor: AppColors.inkDeep,
       body: SafeArea(
         child: ListenableBuilder(
           listenable: _viewModel,
           builder: (context, _) => Column(children: [
             // ── Header ────────────────────────────────────────────────────────
             Padding(
-              padding: const EdgeInsets.fromLTRB(20, 20, 20, 0),
+              padding: const EdgeInsets.fromLTRB(AppSpacing.xl, AppSpacing.xl, AppSpacing.xl, 0),
               child: Row(children: [
                 const Text('Daftar Pengguna',
                     style: TextStyle(
-                        color: Colors.white,
+                        color: AppColors.textPrimary,
                         fontSize: 22,
                         fontWeight: FontWeight.w700)),
                 const Spacer(),
@@ -106,80 +109,80 @@ class _AdminUsersScreenState extends State<AdminUsersScreen>
                   padding:
                       const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFB8973A).withValues(alpha: 0.12),
+                    color: AppColors.goldBright.withOpacity(0.12),
                     borderRadius: BorderRadius.circular(20),
                     border: Border.all(
-                        color: const Color(0xFFB8973A).withValues(alpha: 0.3)),
+                        color: AppColors.goldBright.withOpacity(0.3)),
                   ),
                   child: Text(
                     '${_viewModel.sellers.length + _viewModel.buyers.length} user',
                     style: const TextStyle(
-                        color: Color(0xFFB8973A),
+                        color: AppColors.goldBright,
                         fontSize: 12,
                         fontWeight: FontWeight.w600),
                   ),
                 ),
               ]),
             ),
-            const SizedBox(height: 14),
+            const SizedBox(height: AppSpacing.md),
             // ── Search ────────────────────────────────────────────────────────
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20),
+              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xl),
               child: TextField(
                 controller: _searchCtrl,
                 onChanged: (v) => _viewModel.setSearchQuery(v),
-                style: const TextStyle(color: Colors.white, fontSize: 14),
+                style: const TextStyle(color: AppColors.textPrimary, fontSize: 14),
                 decoration: InputDecoration(
                   hintText: 'Cari nama atau email...',
                   hintStyle: TextStyle(
-                      color: Colors.white.withValues(alpha: 0.3), fontSize: 14),
+                      color: AppColors.textPrimary.withOpacity(0.3), fontSize: 14),
                   prefixIcon:
-                      const Icon(Icons.search, color: Colors.white38, size: 20),
+                      const Icon(Icons.search, color: AppColors.textSecondary, size: 20),
                   suffixIcon: _viewModel.searchQuery.isNotEmpty
                       ? IconButton(
                           icon: const Icon(Icons.close,
-                              color: Colors.white38, size: 18),
+                              color: AppColors.textSecondary, size: 18),
                           onPressed: () {
                             _searchCtrl.clear();
                             _viewModel.setSearchQuery('');
                           })
                       : null,
                   filled: true,
-                  fillColor: const Color(0xFF1A1A1A),
+                  fillColor: AppColors.inkSurface,
                   contentPadding:
-                      const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                      const EdgeInsets.symmetric(horizontal: AppSpacing.lg, vertical: AppSpacing.sm),
                   enabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: AppShape.inputRadius,
                       borderSide: BorderSide(
-                          color: const Color(0xFFB8973A).withValues(alpha: 0.2))),
+                          color: AppColors.goldBright.withOpacity(0.2))),
                   focusedBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: AppShape.inputRadius,
                       borderSide:
-                          const BorderSide(color: Color(0xFFB8973A), width: 1.5)),
+                          const BorderSide(color: AppColors.goldBright, width: 1.5)),
                 ),
               ),
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: AppSpacing.md),
             // ── Tab bar ───────────────────────────────────────────────────────
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20),
+              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xl),
               child: Container(
                 height: 44,
                 padding: const EdgeInsets.all(4),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF1A1A1A),
-                  borderRadius: BorderRadius.circular(12),
+                  color: AppColors.inkSurface,
+                  borderRadius: AppShape.inputRadius,
                   border: Border.all(
-                      color: const Color(0xFFB8973A).withValues(alpha: 0.15)),
+                      color: AppColors.goldBright.withOpacity(0.15)),
                 ),
                 child: TabBar(
                   controller: _tab,
                   indicatorSize: TabBarIndicatorSize.tab,
                   indicator: BoxDecoration(
-                      color: const Color(0xFFB8973A),
-                      borderRadius: BorderRadius.circular(8)),
-                  labelColor: Colors.black,
-                  unselectedLabelColor: Colors.white54,
+                      color: AppColors.goldBright,
+                      borderRadius: AppShape.buttonRadius),
+                  labelColor: AppColors.inkDeep,
+                  unselectedLabelColor: AppColors.textSecondary,
                   labelStyle:
                       const TextStyle(fontWeight: FontWeight.w600, fontSize: 13),
                   tabs: [
@@ -189,12 +192,12 @@ class _AdminUsersScreenState extends State<AdminUsersScreen>
                 ),
               ),
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: AppSpacing.sm),
             // ── Tab content ───────────────────────────────────────────────────
             Expanded(
               child: _viewModel.loading
                   ? const Center(
-                      child: CircularProgressIndicator(color: Color(0xFFB8973A)))
+                      child: CircularProgressIndicator(color: AppColors.goldBright))
                   : TabBarView(
                       controller: _tab,
                       children: [
@@ -240,21 +243,21 @@ class _UserList extends StatelessWidget {
     if (users.isEmpty) {
       return Center(
         child: Column(mainAxisSize: MainAxisSize.min, children: [
-          const Icon(Icons.people_outline, color: Colors.white12, size: 60),
-          const SizedBox(height: 12),
+          const Icon(Icons.people_outline, color: AppColors.textDisabled, size: 60),
+          const SizedBox(height: AppSpacing.md),
           Text(emptyLabel,
-              style: const TextStyle(color: Colors.white38, fontSize: 14)),
+              style: const TextStyle(color: AppColors.textSecondary, fontSize: 14)),
         ]),
       );
     }
     return RefreshIndicator(
-      color: const Color(0xFFB8973A),
-      backgroundColor: const Color(0xFF1A1A1A),
+      color: AppColors.goldBright,
+      backgroundColor: AppColors.inkSurface,
       onRefresh: () async {},
       child: ListView.separated(
-        padding: const EdgeInsets.fromLTRB(20, 4, 20, 24),
+        padding: const EdgeInsets.fromLTRB(AppSpacing.xl, 4, AppSpacing.xl, AppSpacing.xxl),
         itemCount: users.length,
-        separatorBuilder: (_, __) => const SizedBox(height: 10),
+        separatorBuilder: (_, __) => const SizedBox(height: AppSpacing.sm),
         itemBuilder: (ctx, i) => _UserTile(
           user: users[i],
           onToggle: () => onToggle(users[i]),
@@ -277,14 +280,14 @@ class _UserTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final isActive = user.isActive;
     return Container(
-      padding: const EdgeInsets.fromLTRB(14, 14, 10, 14),
+      padding: const EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.md, 10, AppSpacing.md),
       decoration: BoxDecoration(
-        color: const Color(0xFF1A1A1A),
-        borderRadius: BorderRadius.circular(14),
+        color: AppColors.inkSurface,
+        borderRadius: AppShape.inputRadius,
         border: Border.all(
             color: isActive
-                ? const Color(0xFFB8973A).withValues(alpha: 0.15)
-                : Colors.red.withValues(alpha: 0.2)),
+                ? AppColors.goldBright.withOpacity(0.15)
+                : AppColors.error.withOpacity(0.2)),
       ),
       child: Row(children: [
         // Avatar
@@ -293,19 +296,19 @@ class _UserTile extends StatelessWidget {
           height: 46,
           decoration: BoxDecoration(
             color: isActive
-                ? const Color(0xFFB8973A).withValues(alpha: 0.12)
-                : Colors.grey.withValues(alpha: 0.12),
+                ? AppColors.goldBright.withOpacity(0.12)
+                : Colors.grey.withOpacity(0.12),
             shape: BoxShape.circle,
           ),
           child: Icon(
             user.role == 'seller'
                 ? Icons.storefront_outlined
                 : Icons.person_outline,
-            color: isActive ? const Color(0xFFB8973A) : Colors.grey,
+            color: isActive ? AppColors.goldBright : Colors.grey,
             size: 22,
           ),
         ),
-        const SizedBox(width: 12),
+        const SizedBox(width: AppSpacing.md),
         // Info
         Expanded(
             child:
@@ -314,7 +317,7 @@ class _UserTile extends StatelessWidget {
             Expanded(
               child: Text(user.nama,
                   style: const TextStyle(
-                      color: Colors.white,
+                      color: AppColors.textPrimary,
                       fontSize: 14,
                       fontWeight: FontWeight.w600),
                   maxLines: 1,
@@ -324,13 +327,13 @@ class _UserTile extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
               decoration: BoxDecoration(
                 color: isActive
-                    ? Colors.green.withValues(alpha: 0.12)
-                    : Colors.red.withValues(alpha: 0.12),
+                    ? AppColors.success.withOpacity(0.12)
+                    : AppColors.error.withOpacity(0.12),
                 borderRadius: BorderRadius.circular(20),
               ),
               child: Text(isActive ? 'Aktif' : 'Nonaktif',
                   style: TextStyle(
-                      color: isActive ? Colors.green : Colors.red,
+                      color: isActive ? AppColors.success : AppColors.error,
                       fontSize: 10,
                       fontWeight: FontWeight.w600)),
             ),
@@ -338,12 +341,12 @@ class _UserTile extends StatelessWidget {
           const SizedBox(height: 3),
           Text(user.email,
               style: TextStyle(
-                  color: Colors.white.withValues(alpha: 0.4), fontSize: 12),
+                  color: AppColors.textPrimary.withOpacity(0.4), fontSize: 12),
               maxLines: 1,
               overflow: TextOverflow.ellipsis),
           Text(user.phone,
               style: TextStyle(
-                  color: Colors.white.withValues(alpha: 0.3), fontSize: 11)),
+                  color: AppColors.textPrimary.withOpacity(0.3), fontSize: 11)),
         ])),
         // Actions
         Column(children: [
@@ -357,13 +360,13 @@ class _UserTile extends StatelessWidget {
                 height: 34,
                 decoration: BoxDecoration(
                   color: isActive
-                      ? Colors.red.withValues(alpha: 0.1)
-                      : Colors.green.withValues(alpha: 0.1),
-                  borderRadius: BorderRadius.circular(8),
+                      ? AppColors.error.withOpacity(0.1)
+                      : AppColors.success.withOpacity(0.1),
+                  borderRadius: AppShape.buttonRadius,
                 ),
                 child: Icon(
                   isActive ? Icons.block : Icons.check_circle_outline,
-                  color: isActive ? Colors.red : Colors.green,
+                  color: isActive ? AppColors.error : AppColors.success,
                   size: 18,
                 ),
               ),
@@ -379,11 +382,11 @@ class _UserTile extends StatelessWidget {
                 width: 34,
                 height: 34,
                 decoration: BoxDecoration(
-                  color: Colors.red.withValues(alpha: 0.08),
-                  borderRadius: BorderRadius.circular(8),
+                  color: AppColors.error.withOpacity(0.08),
+                  borderRadius: AppShape.buttonRadius,
                 ),
                 child: const Icon(Icons.delete_outline,
-                    color: Colors.red, size: 18),
+                    color: AppColors.error, size: 18),
               ),
             ),
           ),

@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import '../../models/user.dart';
 import '../../viewmodels/buyer/buyer_wishlist_viewmodel.dart';
+import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_spacing.dart';
+import '../../../core/theme/app_shape.dart';
 
 class BuyerWishlistScreen extends StatefulWidget {
   final User currentUser;
@@ -33,61 +36,61 @@ class _BuyerWishlistScreenState extends State<BuyerWishlistScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF0F0F0F),
+      backgroundColor: AppColors.inkDeep,
       appBar: AppBar(
           backgroundColor: Colors.transparent,
           elevation: 0,
           leading: IconButton(
               icon: const Icon(Icons.arrow_back_ios,
-                  color: Colors.white, size: 20),
+                  color: AppColors.textPrimary, size: 20),
               onPressed: () => Navigator.pop(context)),
           title: const Text('Wish-list',
               style:
-                  TextStyle(color: Colors.white, fontWeight: FontWeight.w600))),
+                  TextStyle(color: AppColors.textPrimary, fontWeight: FontWeight.w600))),
       body: _viewModel.loading
           ? const Center(
-              child: CircularProgressIndicator(color: Color(0xFFB8973A)))
+              child: CircularProgressIndicator(color: AppColors.goldBright))
           : _viewModel.books.isEmpty
               ? Center(
                   child: Column(mainAxisSize: MainAxisSize.min, children: [
                   const Icon(Icons.favorite_border,
-                      color: Colors.white12, size: 72),
-                  const SizedBox(height: 16),
+                      color: AppColors.textDisabled, size: 72),
+                  SizedBox(height: AppSpacing.lg),
                   const Text('Wish-list kosong',
-                      style: TextStyle(color: Colors.white38, fontSize: 16)),
+                      style: TextStyle(color: AppColors.textSecondary, fontSize: 16)),
                 ]))
               : ListView.separated(
-                  padding: const EdgeInsets.all(24),
+                  padding: EdgeInsets.all(AppSpacing.xxl),
                   itemCount: _viewModel.books.length,
-                  separatorBuilder: (_, __) => const SizedBox(height: 12),
+                  separatorBuilder: (_, __) => SizedBox(height: AppSpacing.md),
                   itemBuilder: (ctx, i) {
                     final b = _viewModel.books[i];
                     return Container(
-                        padding: const EdgeInsets.all(14),
+                        padding: EdgeInsets.all(AppSpacing.md),
                         decoration: BoxDecoration(
-                            color: const Color(0xFF1A1A1A),
-                            borderRadius: BorderRadius.circular(12),
+                            color: AppColors.inkSurface,
+                            borderRadius: AppShape.inputRadius,
                             border: Border.all(
-                                color: const Color(0xFFB8973A)
-                                    .withValues(alpha: 0.12))),
+                                color: AppColors.goldBright
+                                    .withOpacity(0.12))),
                         child: Row(children: [
                           Container(
                               width: 52,
                               height: 52,
                               decoration: BoxDecoration(
-                                  color: const Color(0xFFB8973A)
-                                      .withValues(alpha: 0.1),
-                                  borderRadius: BorderRadius.circular(10)),
+                                  color: AppColors.goldBright
+                                      .withOpacity(0.1),
+                                  borderRadius: AppShape.inputRadius),
                               child: const Icon(Icons.menu_book_outlined,
-                                  color: Color(0xFFB8973A), size: 26)),
-                          const SizedBox(width: 12),
+                                  color: AppColors.goldBright, size: 26)),
+                          SizedBox(width: AppSpacing.md),
                           Expanded(
                               child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                 Text(b.judul,
                                     style: const TextStyle(
-                                        color: Colors.white,
+                                        color: AppColors.textPrimary,
                                         fontSize: 14,
                                         fontWeight: FontWeight.w600),
                                     maxLines: 1,
@@ -95,18 +98,18 @@ class _BuyerWishlistScreenState extends State<BuyerWishlistScreen> {
                                 Text(b.penulis,
                                     style: TextStyle(
                                         color:
-                                            Colors.white.withValues(alpha: 0.4),
+                                            AppColors.textPrimary.withOpacity(0.4),
                                         fontSize: 12)),
                                 const SizedBox(height: 4),
                                 Text('Rp ${_fmt(b.harga.toInt())}',
                                     style: const TextStyle(
-                                        color: Color(0xFFB8973A),
+                                        color: AppColors.goldBright,
                                         fontSize: 13,
                                         fontWeight: FontWeight.w600)),
                               ])),
                           IconButton(
                               icon: const Icon(Icons.favorite,
-                                  color: Colors.red, size: 22),
+                                  color: AppColors.error, size: 22),
                               onPressed: () async {
                                 await _viewModel.remove(
                                     widget.currentUser.id!, b.id!);

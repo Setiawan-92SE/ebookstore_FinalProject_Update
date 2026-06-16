@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import '../../viewmodels/seller/seller_revenue_viewmodel.dart';
 import '../../models/user.dart';
+import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_spacing.dart';
+import '../../../core/theme/app_shape.dart';
 
 /// SellerRevenueScreen — Pendapatan Seller (dari DB)
 /// Path: lib/screens/seller/seller_revenue_screen.dart
@@ -36,31 +39,31 @@ class _SellerRevenueScreenState extends State<SellerRevenueScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        backgroundColor: const Color(0xFF0F0F0F),
+        backgroundColor: AppColors.inkDeep,
         body: SafeArea(
             child: _viewModel.loading
                 ? const Center(
-                    child: CircularProgressIndicator(color: Color(0xFFB8973A)))
+                    child: CircularProgressIndicator(color: AppColors.goldBright))
                 : RefreshIndicator(
-                    color: const Color(0xFFB8973A),
-                    backgroundColor: const Color(0xFF1A1A1A),
+                    color: AppColors.goldBright,
+                    backgroundColor: AppColors.inkSurface,
                     onRefresh: _viewModel.load,
                     child: ListView(
                         padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
                         children: [
                           const Text('Pendapatan',
                               style: TextStyle(
-                                  color: Colors.white,
+                                  color: AppColors.textPrimary,
                                   fontSize: 22,
                                   fontWeight: FontWeight.w700)),
-                          const SizedBox(height: 20),
+                          const SizedBox(height: AppSpacing.xl),
                           // Revenue card utama
                           Container(
-                              padding: const EdgeInsets.all(20),
+                              padding: EdgeInsets.all(AppSpacing.xl),
                               decoration: BoxDecoration(
                                   gradient: const LinearGradient(
                                       colors: [
-                                        Color(0xFFB8973A),
+                                        AppColors.goldBright,
                                         Color(0xFFD4B85A)
                                       ],
                                       begin: Alignment.topLeft,
@@ -71,27 +74,27 @@ class _SellerRevenueScreenState extends State<SellerRevenueScreen> {
                                   children: [
                                     Row(children: [
                                       const Icon(Icons.account_balance_wallet,
-                                          color: Colors.black54, size: 20),
+                                          color: AppColors.inkDeep, size: 20),
                                       const SizedBox(width: 8),
                                       const Text('Total Pendapatan',
                                           style: TextStyle(
-                                              color: Colors.black54,
+                                              color: AppColors.inkDeep,
                                               fontSize: 13,
                                               fontWeight: FontWeight.w600)),
                                     ]),
                                     const SizedBox(height: 8),
                                     Text('Rp ${_fmtInt(_viewModel.totalRevenue)}',
                                         style: const TextStyle(
-                                            color: Colors.black,
+                                            color: AppColors.inkDeep,
                                             fontSize: 28,
                                             fontWeight: FontWeight.w800)),
                                     const SizedBox(height: 4),
                                     Text('Dari ${_viewModel.doneOrders} pesanan selesai',
                                         style: const TextStyle(
-                                            color: Colors.black45,
+                                            color: AppColors.inkDeep,
                                             fontSize: 12)),
                                   ])),
-                          const SizedBox(height: 16),
+                          const SizedBox(height: AppSpacing.lg),
                           // Stats row
                           Row(children: [
                             Expanded(
@@ -100,52 +103,52 @@ class _SellerRevenueScreenState extends State<SellerRevenueScreen> {
                                     '${_viewModel.totalOrders}',
                                     Icons.receipt_outlined,
                                     Colors.blue)),
-                            const SizedBox(width: 12),
+                            const SizedBox(width: AppSpacing.md),
                             Expanded(
                                 child: _StatBox('Pending',
                                     '${_viewModel.pendingOrders}',
-                                    Icons.pending_outlined, Colors.orange)),
-                            const SizedBox(width: 12),
+                                    Icons.pending_outlined, AppColors.warning)),
+                            const SizedBox(width: AppSpacing.md),
                             Expanded(
                                 child: _StatBox('Selesai',
                                     '${_viewModel.doneOrders}',
-                                    Icons.check_circle_outline, Colors.green)),
+                                    Icons.check_circle_outline, AppColors.success)),
                           ]),
-                          const SizedBox(height: 24),
+                          const SizedBox(height: AppSpacing.xxl),
                           // Bar chart dummy
                           const Text('Ringkasan Bulanan',
                               style: TextStyle(
-                                  color: Colors.white,
+                                  color: AppColors.textPrimary,
                                   fontSize: 16,
                                   fontWeight: FontWeight.w600)),
-                          const SizedBox(height: 12),
+                          const SizedBox(height: AppSpacing.md),
                           _BarChart(),
-                          const SizedBox(height: 24),
+                          const SizedBox(height: AppSpacing.xxl),
                           // Transaction list
                           const Text('Riwayat Transaksi',
                               style: TextStyle(
-                                  color: Colors.white,
+                                  color: AppColors.textPrimary,
                                   fontSize: 16,
                                   fontWeight: FontWeight.w600)),
-                          const SizedBox(height: 12),
+                          const SizedBox(height: AppSpacing.md),
                           if (_viewModel.orders.isEmpty)
                             Container(
-                                padding: const EdgeInsets.all(24),
+                                padding: EdgeInsets.all(AppSpacing.xxl),
                                 decoration: BoxDecoration(
-                                    color: const Color(0xFF1A1A1A),
-                                    borderRadius: BorderRadius.circular(12),
+                                    color: AppColors.inkSurface,
+                                    borderRadius: AppShape.cardRadius,
                                     border: Border.all(
-                                        color: const Color(0xFFB8973A)
-                                            .withValues(alpha: 0.1))),
+                                        color: AppColors.goldBright
+                                            .withOpacity(0.1))),
                                 child: const Center(
                                     child: Text('Belum ada transaksi',
                                         style: TextStyle(
-                                            color: Colors.white38,
+                                            color: AppColors.textSecondary,
                                             fontSize: 14))))
                           else
                             ..._viewModel.orders
                                 .map((o) => Padding(
-                                    padding: const EdgeInsets.only(bottom: 10),
+                                    padding: const EdgeInsets.only(bottom: AppSpacing.sm),
                                     child: _TransactionTile(order: o)))
                                 .toList(),
                         ]))));
@@ -169,29 +172,29 @@ class _StatBox extends StatelessWidget {
   const _StatBox(this.label, this.value, this.icon, this.color);
   @override
   Widget build(BuildContext context) => Container(
-      padding: const EdgeInsets.all(12),
+      padding: EdgeInsets.all(AppSpacing.md),
       decoration: BoxDecoration(
-          color: const Color(0xFF1A1A1A),
-          borderRadius: BorderRadius.circular(12),
+          color: AppColors.inkSurface,
+          borderRadius: AppShape.cardRadius,
           border: Border.all(
-              color: const Color(0xFFB8973A).withValues(alpha: 0.1))),
+              color: AppColors.goldBright.withOpacity(0.1))),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Container(
             width: 30,
             height: 30,
             decoration: BoxDecoration(
-                color: color.withValues(alpha: 0.12),
+                color: color.withOpacity(0.12),
                 borderRadius: BorderRadius.circular(8)),
             child: Icon(icon, color: color, size: 16)),
         const SizedBox(height: 8),
         Text(value,
             style: const TextStyle(
-                color: Colors.white,
+                color: AppColors.textPrimary,
                 fontSize: 18,
                 fontWeight: FontWeight.w800)),
         Text(label,
             style: TextStyle(
-                color: Colors.white.withValues(alpha: 0.4), fontSize: 10)),
+                color: AppColors.textPrimary.withOpacity(0.4), fontSize: 10)),
       ]));
 }
 
@@ -208,10 +211,10 @@ class _BarChart extends StatelessWidget {
   Widget build(BuildContext context) => Container(
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 12),
       decoration: BoxDecoration(
-          color: const Color(0xFF1A1A1A),
+          color: AppColors.inkSurface,
           borderRadius: BorderRadius.circular(14),
           border: Border.all(
-              color: const Color(0xFFB8973A).withValues(alpha: 0.12))),
+              color: AppColors.goldBright.withOpacity(0.12))),
       child: Column(children: [
         SizedBox(
             height: 110,
@@ -230,7 +233,7 @@ class _BarChart extends StatelessWidget {
                                           begin: Alignment.bottomCenter,
                                           end: Alignment.topCenter,
                                           colors: [
-                                            Color(0xFFB8973A),
+                                            AppColors.goldBright,
                                             Color(0xFFD4B85A)
                                           ]),
                                       borderRadius: BorderRadius.circular(5))),
@@ -242,7 +245,7 @@ class _BarChart extends StatelessWidget {
             children: _bars
                 .map((b) => Text(b.label,
                     style: TextStyle(
-                        color: Colors.white.withValues(alpha: 0.4),
+                        color: AppColors.textPrimary.withOpacity(0.4),
                         fontSize: 11)))
                 .toList()),
       ]));
@@ -261,13 +264,13 @@ class _TransactionTile extends StatelessWidget {
   Color get _color {
     switch (order['status']) {
       case 'selesai':
-        return Colors.green;
-      case 'diproses':
-        return Colors.blue;
+        return AppColors.success;
+      case 'dikonfirmasi':
+        return Colors.teal;
       case 'dibatalkan':
-        return Colors.red;
+        return AppColors.error;
       default:
-        return Colors.orange;
+        return AppColors.warning;
     }
   }
 
@@ -277,47 +280,47 @@ class _TransactionTile extends StatelessWidget {
     return Container(
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
         decoration: BoxDecoration(
-            color: const Color(0xFF1A1A1A),
-            borderRadius: BorderRadius.circular(12),
+            color: AppColors.inkSurface,
+            borderRadius: AppShape.cardRadius,
             border: Border.all(
-                color: const Color(0xFFB8973A).withValues(alpha: 0.1))),
+                color: AppColors.goldBright.withOpacity(0.1))),
         child: Row(children: [
           Container(
               width: 40,
               height: 40,
               decoration: BoxDecoration(
-                  color: _color.withValues(alpha: 0.1),
+                  color: _color.withOpacity(0.1),
                   borderRadius: BorderRadius.circular(10)),
               child: Icon(Icons.menu_book_outlined, color: _color, size: 20)),
-          const SizedBox(width: 12),
+          const SizedBox(width: AppSpacing.md),
           Expanded(
               child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                 Text(order['book_judul'] ?? '-',
                     style: const TextStyle(
-                        color: Colors.white,
+                        color: AppColors.textPrimary,
                         fontSize: 13,
                         fontWeight: FontWeight.w500),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis),
                 Text(
-                    '${order['buyer_name'] ?? '-'} · ${_fmtDate(order['created_at'] ?? '')}',
+                    '${order['buyer_name'] ?? '-'} \u00B7 ${_fmtDate(order['created_at'] ?? '')}',
                     style: TextStyle(
-                        color: Colors.white.withValues(alpha: 0.35),
+                        color: AppColors.textPrimary.withOpacity(0.35),
                         fontSize: 11)),
               ])),
           Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
             Text('Rp ${_fmt(total.toInt())}',
                 style: const TextStyle(
-                    color: Color(0xFFB8973A),
+                    color: AppColors.goldBright,
                     fontSize: 13,
                     fontWeight: FontWeight.w700)),
             Container(
                 margin: const EdgeInsets.only(top: 3),
                 padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
                 decoration: BoxDecoration(
-                    color: _color.withValues(alpha: 0.1),
+                    color: _color.withOpacity(0.1),
                     borderRadius: BorderRadius.circular(20)),
                 child: Text(order['status'] ?? '',
                     style: TextStyle(

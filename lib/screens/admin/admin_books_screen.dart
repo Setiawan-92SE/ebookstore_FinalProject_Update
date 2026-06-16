@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_spacing.dart';
+import '../../../core/theme/app_shape.dart';
 import '../../viewmodels/admin/admin_books_viewmodel.dart';
 import '../../models/book.dart';
 import '../../models/category.dart';
@@ -72,10 +75,10 @@ class _AdminBooksScreenState extends State<AdminBooksScreen>
       context: context,
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setDlg) => AlertDialog(
-          backgroundColor: const Color(0xFF1A1A1A),
+          backgroundColor: AppColors.inkSurface,
           title: Text(isEdit ? 'Edit Kategori' : 'Tambah Kategori',
               style: const TextStyle(
-                  color: Colors.white,
+                  color: AppColors.textPrimary,
                   fontSize: 16,
                   fontWeight: FontWeight.w700)),
           content: Column(mainAxisSize: MainAxisSize.min, children: [
@@ -83,23 +86,23 @@ class _AdminBooksScreenState extends State<AdminBooksScreen>
                 ctrl: namaCtrl,
                 label: 'Nama Kategori',
                 icon: Icons.label_outline),
-            const SizedBox(height: 12),
+            const SizedBox(height: AppSpacing.md),
             _DlgField(
                 ctrl: descCtrl,
                 label: 'Deskripsi (opsional)',
                 icon: Icons.description_outlined),
             if (isEdit) ...[
-              const SizedBox(height: 12),
+              const SizedBox(height: AppSpacing.md),
               Row(children: [
                 Text('Status Aktif',
                     style: TextStyle(
-                        color: Colors.white.withValues(alpha: 0.7),
+                        color: AppColors.textPrimary.withOpacity(0.7),
                         fontSize: 14)),
                 const Spacer(),
                 Switch(
                   value: isActive,
                   onChanged: (v) => setDlg(() => isActive = v),
-                  activeColor: const Color(0xFFB8973A),
+                  activeColor: AppColors.goldBright,
                 ),
               ]),
             ],
@@ -108,14 +111,14 @@ class _AdminBooksScreenState extends State<AdminBooksScreen>
             TextButton(
                 onPressed: () => Navigator.pop(ctx),
                 child: const Text('Batal',
-                    style: TextStyle(color: Colors.white54))),
+                    style: TextStyle(color: AppColors.textSecondary))),
             ElevatedButton(
               style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFFB8973A),
-                  foregroundColor: Colors.black,
+                  backgroundColor: AppColors.goldBright,
+                  foregroundColor: AppColors.inkDeep,
                   elevation: 0,
                   shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(8))),
+                      borderRadius: AppShape.buttonRadius)),
               onPressed: () async {
                 final nama = namaCtrl.text.trim();
                 if (nama.isEmpty) return;
@@ -159,24 +162,24 @@ class _AdminBooksScreenState extends State<AdminBooksScreen>
     return await showDialog<bool>(
           context: context,
           builder: (ctx) => AlertDialog(
-            backgroundColor: const Color(0xFF1A1A1A),
+            backgroundColor: AppColors.inkSurface,
             title: Text(title,
-                style: const TextStyle(color: Colors.white, fontSize: 15)),
+                style: const TextStyle(color: AppColors.textPrimary, fontSize: 15)),
             content: Text(content,
                 style: TextStyle(
-                    color: Colors.white.withValues(alpha: 0.6), fontSize: 13)),
+                    color: AppColors.textPrimary.withOpacity(0.6), fontSize: 13)),
             actions: [
               TextButton(
                   onPressed: () => Navigator.pop(ctx, false),
                   child: const Text('Batal',
-                      style: TextStyle(color: Colors.white54))),
+                      style: TextStyle(color: AppColors.textSecondary))),
               ElevatedButton(
                   style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.red,
-                      foregroundColor: Colors.white,
+                      backgroundColor: AppColors.error,
+                      foregroundColor: AppColors.textPrimary,
                       elevation: 0,
                       shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(8))),
+                          borderRadius: AppShape.buttonRadius)),
                   onPressed: () => Navigator.pop(ctx, true),
                   child: const Text('Hapus')),
             ],
@@ -188,26 +191,26 @@ class _AdminBooksScreenState extends State<AdminBooksScreen>
   void _snack(String msg, {bool err = false}) =>
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         content: Text(msg),
-        backgroundColor: err ? Colors.red.shade700 : const Color(0xFFB8973A),
+        backgroundColor: err ? AppColors.error : AppColors.goldBright,
         behavior: SnackBarBehavior.floating,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+        shape: RoundedRectangleBorder(borderRadius: AppShape.inputRadius),
       ));
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF0F0F0F),
+      backgroundColor: AppColors.inkDeep,
       body: SafeArea(
         child: ListenableBuilder(
           listenable: _viewModel,
           builder: (context, _) => Column(children: [
             // ── Header ────────────────────────────────────────────────────────
             Padding(
-              padding: const EdgeInsets.fromLTRB(20, 20, 20, 0),
+              padding: const EdgeInsets.fromLTRB(AppSpacing.xl, AppSpacing.xl, AppSpacing.xl, 0),
               child: Row(children: [
                 const Text('Daftar Buku',
                     style: TextStyle(
-                        color: Colors.white,
+                        color: AppColors.textPrimary,
                         fontSize: 22,
                         fontWeight: FontWeight.w700)),
                 const Spacer(),
@@ -216,20 +219,20 @@ class _AdminBooksScreenState extends State<AdminBooksScreen>
                   onTap: _showCategoryManagement,
                   child: Container(
                     padding:
-                        const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                        const EdgeInsets.symmetric(horizontal: AppSpacing.sm, vertical: AppSpacing.xs),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFB8973A).withValues(alpha: 0.12),
-                      borderRadius: BorderRadius.circular(10),
+                      color: AppColors.goldBright.withOpacity(0.12),
+                      borderRadius: AppShape.inputRadius,
                       border: Border.all(
-                          color: const Color(0xFFB8973A).withValues(alpha: 0.3)),
+                          color: AppColors.goldBright.withOpacity(0.3)),
                     ),
                     child: const Row(children: [
                       Icon(Icons.category_outlined,
-                          color: Color(0xFFB8973A), size: 16),
+                          color: AppColors.goldBright, size: 16),
                       SizedBox(width: 6),
                       Text('Kategori',
                           style: TextStyle(
-                              color: Color(0xFFB8973A),
+                              color: AppColors.goldBright,
                               fontSize: 12,
                               fontWeight: FontWeight.w600)),
                     ]),
@@ -237,27 +240,27 @@ class _AdminBooksScreenState extends State<AdminBooksScreen>
                 ),
               ]),
             ),
-            const SizedBox(height: 14),
+            const SizedBox(height: AppSpacing.md),
             // ── Tab bar ───────────────────────────────────────────────────────
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20),
+              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xl),
               child: Container(
                 height: 44,
                 padding: const EdgeInsets.all(4),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF1A1A1A),
-                  borderRadius: BorderRadius.circular(12),
+                  color: AppColors.inkSurface,
+                  borderRadius: AppShape.inputRadius,
                   border: Border.all(
-                      color: const Color(0xFFB8973A).withValues(alpha: 0.15)),
+                      color: AppColors.goldBright.withOpacity(0.15)),
                 ),
                 child: TabBar(
                   controller: _tab,
                   indicatorSize: TabBarIndicatorSize.tab,
                   indicator: BoxDecoration(
-                      color: const Color(0xFFB8973A),
-                      borderRadius: BorderRadius.circular(8)),
-                  labelColor: Colors.black,
-                  unselectedLabelColor: Colors.white54,
+                      color: AppColors.goldBright,
+                      borderRadius: AppShape.buttonRadius),
+                  labelColor: AppColors.inkDeep,
+                  unselectedLabelColor: AppColors.textSecondary,
                   labelStyle:
                       const TextStyle(fontWeight: FontWeight.w600, fontSize: 12),
                   tabs: [
@@ -268,12 +271,12 @@ class _AdminBooksScreenState extends State<AdminBooksScreen>
                 ),
               ),
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: AppSpacing.sm),
             // ── Tab content ───────────────────────────────────────────────────
             Expanded(
               child: _viewModel.loading
                   ? const Center(
-                      child: CircularProgressIndicator(color: Color(0xFFB8973A)))
+                      child: CircularProgressIndicator(color: AppColors.goldBright))
                   : TabBarView(
                       controller: _tab,
                       children: [
@@ -321,7 +324,7 @@ class _AdminBooksScreenState extends State<AdminBooksScreen>
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
-      backgroundColor: const Color(0xFF1A1A1A),
+      backgroundColor: AppColors.inkSurface,
       shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
       builder: (ctx) => DraggableScrollableSheet(
@@ -334,19 +337,19 @@ class _AdminBooksScreenState extends State<AdminBooksScreen>
           builder: (context, _) => Column(children: [
             // Handle
             Container(
-              margin: const EdgeInsets.only(top: 12, bottom: 8),
+              margin: const EdgeInsets.only(top: AppSpacing.md, bottom: 8),
               width: 40,
               height: 4,
               decoration: BoxDecoration(
-                  color: Colors.white24, borderRadius: BorderRadius.circular(2)),
+                  color: AppColors.textDisabled, borderRadius: BorderRadius.circular(2)),
             ),
             // Title + Add btn
             Padding(
-              padding: const EdgeInsets.fromLTRB(20, 8, 16, 12),
+              padding: const EdgeInsets.fromLTRB(AppSpacing.xl, 8, AppSpacing.lg, AppSpacing.sm),
               child: Row(children: [
                 const Text('Kelola Kategori',
                     style: TextStyle(
-                        color: Colors.white,
+                        color: AppColors.textPrimary,
                         fontSize: 16,
                         fontWeight: FontWeight.w700)),
                 const Spacer(),
@@ -358,13 +361,13 @@ class _AdminBooksScreenState extends State<AdminBooksScreen>
                   icon: const Icon(Icons.add, size: 16),
                   label: const Text('Tambah'),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFFB8973A),
-                    foregroundColor: Colors.black,
+                    backgroundColor: AppColors.goldBright,
+                    foregroundColor: AppColors.inkDeep,
                     elevation: 0,
                     padding:
-                        const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                        const EdgeInsets.symmetric(horizontal: AppSpacing.sm, vertical: AppSpacing.xs),
                     shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(8)),
+                        borderRadius: AppShape.buttonRadius),
                     textStyle: const TextStyle(
                         fontSize: 12, fontWeight: FontWeight.w700),
                   ),
@@ -377,25 +380,25 @@ class _AdminBooksScreenState extends State<AdminBooksScreen>
                   ? Center(
                       child: Text('Belum ada kategori',
                           style: TextStyle(
-                              color: Colors.white.withValues(alpha: 0.3),
+                              color: AppColors.textPrimary.withOpacity(0.3),
                               fontSize: 14)))
                   : ListView.separated(
                       controller: scrollCtrl,
-                      padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
+                      padding: const EdgeInsets.fromLTRB(AppSpacing.xl, 0, AppSpacing.xl, AppSpacing.xxl),
                       itemCount: _viewModel.categories.length,
-                      separatorBuilder: (_, __) => const SizedBox(height: 8),
+                      separatorBuilder: (_, __) => const SizedBox(height: AppSpacing.sm),
                       itemBuilder: (_, i) {
                         final cat = _viewModel.categories[i];
                         return Container(
-                          padding: const EdgeInsets.fromLTRB(14, 12, 10, 12),
+                          padding: const EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.sm, 10, AppSpacing.sm),
                           decoration: BoxDecoration(
-                            color: const Color(0xFF0F0F0F),
-                            borderRadius: BorderRadius.circular(12),
+                            color: AppColors.inkDeep,
+                            borderRadius: AppShape.inputRadius,
                             border: Border.all(
                                 color: cat.isActive
-                                    ? const Color(0xFFB8973A)
-                                        .withValues(alpha: 0.2)
-                                    : Colors.red.withValues(alpha: 0.2)),
+                                    ? AppColors.goldBright
+                                        .withOpacity(0.2)
+                                    : AppColors.error.withOpacity(0.2)),
                           ),
                           child: Row(children: [
                             Container(
@@ -403,18 +406,18 @@ class _AdminBooksScreenState extends State<AdminBooksScreen>
                               height: 36,
                               decoration: BoxDecoration(
                                 color: cat.isActive
-                                    ? const Color(0xFFB8973A)
-                                        .withValues(alpha: 0.1)
-                                    : Colors.grey.withValues(alpha: 0.1),
-                                borderRadius: BorderRadius.circular(8),
+                                    ? AppColors.goldBright
+                                        .withOpacity(0.1)
+                                    : Colors.grey.withOpacity(0.1),
+                                borderRadius: AppShape.buttonRadius,
                               ),
                               child: Icon(Icons.label,
                                   color: cat.isActive
-                                      ? const Color(0xFFB8973A)
+                                      ? AppColors.goldBright
                                       : Colors.grey,
                                   size: 18),
                             ),
-                            const SizedBox(width: 12),
+                            const SizedBox(width: AppSpacing.md),
                             Expanded(
                                 child: Column(
                                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -422,16 +425,16 @@ class _AdminBooksScreenState extends State<AdminBooksScreen>
                                   Text(cat.nama,
                                       style: TextStyle(
                                           color: cat.isActive
-                                              ? Colors.white
-                                              : Colors.white54,
+                                              ? AppColors.textPrimary
+                                              : AppColors.textSecondary,
                                           fontSize: 14,
                                           fontWeight: FontWeight.w600)),
                                   if (cat.deskripsi != null &&
                                       cat.deskripsi!.isNotEmpty)
                                     Text(cat.deskripsi!,
                                         style: TextStyle(
-                                            color: Colors.white
-                                                .withValues(alpha: 0.35),
+                                            color: AppColors.textPrimary
+                                                .withOpacity(0.35),
                                             fontSize: 11),
                                         maxLines: 1,
                                         overflow: TextOverflow.ellipsis),
@@ -442,15 +445,15 @@ class _AdminBooksScreenState extends State<AdminBooksScreen>
                                   horizontal: 8, vertical: 3),
                               decoration: BoxDecoration(
                                 color: cat.isActive
-                                    ? Colors.green.withValues(alpha: 0.1)
-                                    : Colors.red.withValues(alpha: 0.1),
+                                    ? AppColors.success.withOpacity(0.1)
+                                    : AppColors.error.withOpacity(0.1),
                                 borderRadius: BorderRadius.circular(20),
                               ),
                               child: Text(cat.isActive ? 'Aktif' : 'Nonaktif',
                                   style: TextStyle(
                                       color: cat.isActive
-                                          ? Colors.green
-                                          : Colors.red,
+                                          ? AppColors.success
+                                          : AppColors.error,
                                       fontSize: 10,
                                       fontWeight: FontWeight.w600)),
                             ),
@@ -458,7 +461,7 @@ class _AdminBooksScreenState extends State<AdminBooksScreen>
                             // Edit
                             IconButton(
                               icon: const Icon(Icons.edit_outlined,
-                                  color: Color(0xFFB8973A), size: 18),
+                                  color: AppColors.goldBright, size: 18),
                               onPressed: () {
                                 Navigator.pop(ctx);
                                 _showEditCategoryDialog(cat);
@@ -470,7 +473,7 @@ class _AdminBooksScreenState extends State<AdminBooksScreen>
                             // Delete
                             IconButton(
                               icon: const Icon(Icons.delete_outline,
-                                  color: Colors.red, size: 18),
+                                  color: AppColors.error, size: 18),
                               onPressed: () {
                                 Navigator.pop(ctx);
                                 _deleteCategory(cat);
@@ -515,17 +518,17 @@ class _BookList extends StatelessWidget {
     if (books.isEmpty) {
       return Center(
         child: Column(mainAxisSize: MainAxisSize.min, children: [
-          Icon(emptyIcon, color: Colors.white12, size: 60),
-          const SizedBox(height: 12),
+          Icon(emptyIcon, color: AppColors.textDisabled, size: 60),
+          const SizedBox(height: AppSpacing.md),
           Text(emptyLabel,
-              style: const TextStyle(color: Colors.white38, fontSize: 14)),
+              style: const TextStyle(color: AppColors.textSecondary, fontSize: 14)),
         ]),
       );
     }
     return ListView.separated(
-      padding: const EdgeInsets.fromLTRB(20, 4, 20, 24),
+      padding: const EdgeInsets.fromLTRB(AppSpacing.xl, 4, AppSpacing.xl, AppSpacing.xxl),
       itemCount: books.length,
-      separatorBuilder: (_, __) => const SizedBox(height: 12),
+      separatorBuilder: (_, __) => const SizedBox(height: AppSpacing.md),
       itemBuilder: (ctx, i) => _BookCard(
         book: books[i],
         showApprove: showApprove,
@@ -555,11 +558,11 @@ class _BookCard extends StatelessWidget {
   Color get _statusColor {
     switch (book.status) {
       case 'approved':
-        return Colors.green;
+        return AppColors.success;
       case 'rejected':
-        return Colors.red;
+        return AppColors.error;
       default:
-        return Colors.orange;
+        return AppColors.warning;
     }
   }
 
@@ -578,26 +581,26 @@ class _BookCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: const Color(0xFF1A1A1A),
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: _statusColor.withValues(alpha: 0.2)),
+        color: AppColors.inkSurface,
+        borderRadius: AppShape.inputRadius,
+        border: Border.all(color: _statusColor.withOpacity(0.2)),
       ),
       child: Column(children: [
         // Info row
         Padding(
-          padding: const EdgeInsets.fromLTRB(14, 14, 14, 10),
+          padding: const EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.md, AppSpacing.md, 10),
           child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
             // Cover placeholder
             Container(
                 width: 52,
                 height: 68,
                 decoration: BoxDecoration(
-                  color: const Color(0xFFB8973A).withValues(alpha: 0.1),
-                  borderRadius: BorderRadius.circular(8),
+                  color: AppColors.goldBright.withOpacity(0.1),
+                  borderRadius: AppShape.cardRadius,
                 ),
                 child: const Icon(Icons.menu_book,
-                    color: Color(0xFFB8973A), size: 28)),
-            const SizedBox(width: 12),
+                    color: AppColors.goldBright, size: 28)),
+            const SizedBox(width: AppSpacing.md),
             Expanded(
                 child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -606,18 +609,18 @@ class _BookCard extends StatelessWidget {
                     Expanded(
                       child: Text(book.judul,
                           style: const TextStyle(
-                              color: Colors.white,
+                              color: AppColors.textPrimary,
                               fontSize: 14,
                               fontWeight: FontWeight.w600),
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis),
                     ),
-                    const SizedBox(width: 8),
+                    const SizedBox(width: AppSpacing.sm),
                     Container(
                       padding: const EdgeInsets.symmetric(
                           horizontal: 8, vertical: 3),
                       decoration: BoxDecoration(
-                        color: _statusColor.withValues(alpha: 0.12),
+                        color: _statusColor.withOpacity(0.12),
                         borderRadius: BorderRadius.circular(20),
                       ),
                       child: Text(_statusLabel,
@@ -630,7 +633,7 @@ class _BookCard extends StatelessWidget {
                   const SizedBox(height: 4),
                   Text(book.penulis,
                       style: TextStyle(
-                          color: Colors.white.withValues(alpha: 0.45),
+                          color: AppColors.textPrimary.withOpacity(0.45),
                           fontSize: 12)),
                   const SizedBox(height: 6),
                   Wrap(spacing: 6, children: [
@@ -640,13 +643,13 @@ class _BookCard extends StatelessWidget {
                   const SizedBox(height: 6),
                   Text('Rp ${_fmt(book.harga.toInt())}',
                       style: const TextStyle(
-                          color: Color(0xFFB8973A),
+                          color: AppColors.goldBright,
                           fontSize: 14,
                           fontWeight: FontWeight.w700)),
                   const SizedBox(height: 4),
                   Text(book.deskripsi,
                       style: TextStyle(
-                          color: Colors.white.withValues(alpha: 0.35),
+                          color: AppColors.textPrimary.withOpacity(0.35),
                           fontSize: 11),
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis),
@@ -655,26 +658,26 @@ class _BookCard extends StatelessWidget {
         ),
         // Action buttons
         Padding(
-          padding: const EdgeInsets.fromLTRB(14, 0, 14, 14),
+          padding: const EdgeInsets.fromLTRB(AppSpacing.md, 0, AppSpacing.md, AppSpacing.md),
           child: Row(children: [
             if (showApprove)
               Expanded(
                   child: _ActionBtn(
                 label: 'Setujui',
                 icon: Icons.check_circle_outline,
-                color: Colors.green,
+                color: AppColors.success,
                 onTap: onApprove,
               )),
-            if (showApprove && showReject) const SizedBox(width: 8),
+            if (showApprove && showReject) const SizedBox(width: AppSpacing.sm),
             if (showReject)
               Expanded(
                   child: _ActionBtn(
                 label: 'Tolak',
                 icon: Icons.cancel_outlined,
-                color: Colors.red,
+                color: AppColors.error,
                 onTap: onReject,
               )),
-            const SizedBox(width: 8),
+            const SizedBox(width: AppSpacing.sm),
             _DeleteBtn(onTap: onDelete),
           ]),
         ),
@@ -701,14 +704,14 @@ class _InfoPill extends StatelessWidget {
   Widget build(BuildContext context) => Container(
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
         decoration: BoxDecoration(
-          color: const Color(0xFFB8973A).withValues(alpha: 0.08),
+          color: AppColors.goldBright.withOpacity(0.08),
           borderRadius: BorderRadius.circular(20),
         ),
         child: Row(mainAxisSize: MainAxisSize.min, children: [
-          Icon(icon, color: const Color(0xFFB8973A), size: 11),
+          Icon(icon, color: AppColors.goldBright, size: 11),
           const SizedBox(width: 4),
           Text(label,
-              style: const TextStyle(color: Color(0xFFB8973A), fontSize: 10)),
+              style: const TextStyle(color: AppColors.goldBright, fontSize: 10)),
         ]),
       );
 }
@@ -732,10 +735,10 @@ class _ActionBtn extends StatelessWidget {
         label: Text(label),
         style: ElevatedButton.styleFrom(
             backgroundColor: color,
-            foregroundColor: Colors.white,
+            foregroundColor: AppColors.textPrimary,
             elevation: 0,
             shape:
-                RoundedRectangleBorder(borderRadius: BorderRadius.circular(9)),
+                RoundedRectangleBorder(borderRadius: AppShape.buttonRadius),
             textStyle:
                 const TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
             padding: const EdgeInsets.symmetric(horizontal: 10)),
@@ -752,11 +755,11 @@ class _DeleteBtn extends StatelessWidget {
       child: ElevatedButton(
           onPressed: onTap,
           style: ElevatedButton.styleFrom(
-              backgroundColor: Colors.red.withValues(alpha: 0.12),
-              foregroundColor: Colors.red,
+              backgroundColor: AppColors.error.withOpacity(0.12),
+              foregroundColor: AppColors.error,
               elevation: 0,
               shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(9)),
+                  borderRadius: AppShape.buttonRadius),
               padding: EdgeInsets.zero),
           child: const Icon(Icons.delete_outline, size: 18)));
 }
@@ -772,22 +775,22 @@ class _DlgField extends StatelessWidget {
   @override
   Widget build(BuildContext context) => TextField(
       controller: ctrl,
-      style: const TextStyle(color: Colors.white, fontSize: 14),
+      style: const TextStyle(color: AppColors.textPrimary, fontSize: 14),
       decoration: InputDecoration(
         labelText: label,
         labelStyle: TextStyle(
-            color: Colors.white.withValues(alpha: 0.45), fontSize: 13),
-        prefixIcon: Icon(icon, color: Colors.white38, size: 18),
+            color: AppColors.textPrimary.withOpacity(0.45), fontSize: 13),
+        prefixIcon: Icon(icon, color: AppColors.textSecondary, size: 18),
         filled: true,
-        fillColor: const Color(0xFF0F0F0F),
+        fillColor: AppColors.inkDeep,
         contentPadding:
-            const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+            const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.sm),
         enabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(10),
+            borderRadius: AppShape.inputRadius,
             borderSide: BorderSide(
-                color: const Color(0xFFB8973A).withValues(alpha: 0.2))),
+                color: AppColors.goldBright.withOpacity(0.2))),
         focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(10),
-            borderSide: const BorderSide(color: Color(0xFFB8973A), width: 1.5)),
+            borderRadius: AppShape.inputRadius,
+            borderSide: const BorderSide(color: AppColors.goldBright, width: 1.5)),
       ));
 }

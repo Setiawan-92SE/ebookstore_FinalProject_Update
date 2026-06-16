@@ -4,6 +4,9 @@ import '../../models/user.dart';
 import '../../repositories/wishlist_repository.dart';
 import '../../viewmodels/buyer/buyer_catalog_viewmodel.dart';
 import 'buyer_book_detail_screen.dart';
+import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_spacing.dart';
+import '../../../core/theme/app_shape.dart';
 
 /// BuyerCatalogScreen — Katalog buku dengan filter kategori
 /// Path: lib/screens/buyer/buyer_catalog_screen.dart
@@ -40,7 +43,7 @@ class _BuyerCatalogScreenState extends State<BuyerCatalogScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF0F0F0F),
+      backgroundColor: AppColors.inkDeep,
       body: SafeArea(
         child: Column(
           children: [
@@ -52,15 +55,15 @@ class _BuyerCatalogScreenState extends State<BuyerCatalogScreen> {
                   const Text(
                     'Katalog Buku',
                     style: TextStyle(
-                      color: Colors.white,
+                      color: AppColors.textPrimary,
                       fontSize: 24,
                       fontWeight: FontWeight.w700,
                     ),
                   ),
                   const Spacer(),
                   PopupMenuButton<String>(
-                    color: const Color(0xFF1A1A1A),
-                    icon: const Icon(Icons.sort, color: Color(0xFFB8973A)),
+                    color: AppColors.inkSurface,
+                    icon: const Icon(Icons.sort, color: AppColors.goldBright),
                     onSelected: (v) {
                       setState(() => _sortBy = v);
                       _viewModel.setSortBy(v);
@@ -74,7 +77,7 @@ class _BuyerCatalogScreenState extends State<BuyerCatalogScreen> {
                 ],
               ),
             ),
-            const SizedBox(height: 16),
+            SizedBox(height: AppSpacing.lg),
             // Category filter
             SizedBox(
               height: 36,
@@ -93,19 +96,19 @@ class _BuyerCatalogScreenState extends State<BuyerCatalogScreen> {
                           horizontal: 16, vertical: 8),
                       decoration: BoxDecoration(
                         color: sel
-                            ? const Color(0xFFB8973A)
-                            : const Color(0xFF1A1A1A),
+                            ? AppColors.goldBright
+                            : AppColors.inkSurface,
                         borderRadius: BorderRadius.circular(20),
                         border: Border.all(
                           color: sel
-                              ? const Color(0xFFB8973A)
-                              : const Color(0xFFB8973A).withValues(alpha: 0.2),
+                              ? AppColors.goldBright
+                              : AppColors.goldBright.withOpacity(0.2),
                         ),
                       ),
                       child: Text(
                         _viewModel.categories[i],
                         style: TextStyle(
-                          color: sel ? Colors.black : Colors.white60,
+                          color: sel ? AppColors.inkDeep : AppColors.textPrimary.withOpacity(0.6),
                           fontSize: 13,
                           fontWeight: sel ? FontWeight.w700 : FontWeight.normal,
                         ),
@@ -115,24 +118,24 @@ class _BuyerCatalogScreenState extends State<BuyerCatalogScreen> {
                 },
               ),
             ),
-            const SizedBox(height: 16),
+            SizedBox(height: AppSpacing.lg),
             // Grid
             Expanded(
               child: _viewModel.loading
                   ? const Center(
                       child:
-                          CircularProgressIndicator(color: Color(0xFFB8973A)))
+                          CircularProgressIndicator(color: AppColors.goldBright))
                   : _viewModel.books.isEmpty
                       ? Center(
                           child: Text(
                             'Tidak ada buku dalam kategori "${_viewModel.selectedCategory}"',
                             style: const TextStyle(
-                                color: Colors.white38, fontSize: 14),
+                                color: AppColors.textSecondary, fontSize: 14),
                           ),
                         )
                       : RefreshIndicator(
-                          color: const Color(0xFFB8973A),
-                          backgroundColor: const Color(0xFF1A1A1A),
+                          color: AppColors.goldBright,
+                          backgroundColor: AppColors.inkSurface,
                           onRefresh: _viewModel.load,
                           child: GridView.builder(
                             padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
@@ -177,14 +180,14 @@ class _BuyerCatalogScreenState extends State<BuyerCatalogScreen> {
           children: [
             Icon(
               cur == val ? Icons.check : Icons.radio_button_unchecked,
-              color: cur == val ? const Color(0xFFB8973A) : Colors.white38,
+              color: cur == val ? AppColors.goldBright : AppColors.textSecondary,
               size: 16,
             ),
             const SizedBox(width: 8),
             Text(
               label,
               style: TextStyle(
-                color: cur == val ? const Color(0xFFB8973A) : Colors.white70,
+                color: cur == val ? AppColors.goldBright : AppColors.textPrimary.withOpacity(0.7),
                 fontSize: 14,
               ),
             ),
@@ -240,10 +243,10 @@ class _CatalogCardState extends State<_CatalogCard> {
       onTap: widget.onTap,
       child: Container(
         decoration: BoxDecoration(
-          color: const Color(0xFF1A1A1A),
-          borderRadius: BorderRadius.circular(14),
+          color: AppColors.inkSurface,
+          borderRadius: AppShape.inputRadius,
           border: Border.all(
-              color: const Color(0xFFB8973A).withValues(alpha: 0.15)),
+              color: AppColors.goldBright.withOpacity(0.15)),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -253,13 +256,13 @@ class _CatalogCardState extends State<_CatalogCard> {
                 Container(
                   height: 130,
                   decoration: BoxDecoration(
-                    color: const Color(0xFFB8973A).withValues(alpha: 0.08),
+                    color: AppColors.goldBright.withOpacity(0.08),
                     borderRadius:
-                        const BorderRadius.vertical(top: Radius.circular(14)),
+                        const BorderRadius.vertical(top: Radius.circular(4)),
                   ),
                   child: const Center(
                     child: Icon(Icons.menu_book,
-                        color: Color(0xFFB8973A), size: 50),
+                        color: AppColors.goldBright, size: 50),
                   ),
                 ),
                 Positioned(
@@ -271,12 +274,12 @@ class _CatalogCardState extends State<_CatalogCard> {
                       width: 30,
                       height: 30,
                       decoration: BoxDecoration(
-                        color: Colors.black.withValues(alpha: 0.4),
+                        color: AppColors.inkDeep.withOpacity(0.4),
                         shape: BoxShape.circle,
                       ),
                       child: Icon(
                         _inWish ? Icons.favorite : Icons.favorite_border,
-                        color: _inWish ? Colors.red : Colors.white54,
+                        color: _inWish ? AppColors.error : AppColors.textSecondary,
                         size: 16,
                       ),
                     ),
@@ -294,7 +297,7 @@ class _CatalogCardState extends State<_CatalogCard> {
                     Text(
                       widget.book.judul,
                       style: const TextStyle(
-                        color: Colors.white,
+                        color: AppColors.textPrimary,
                         fontSize: 13,
                         fontWeight: FontWeight.w600,
                       ),
@@ -307,7 +310,7 @@ class _CatalogCardState extends State<_CatalogCard> {
                         Text(
                           widget.book.penulis,
                           style: TextStyle(
-                            color: Colors.white.withValues(alpha: 0.4),
+                            color: AppColors.textPrimary.withOpacity(0.4),
                             fontSize: 11,
                           ),
                           maxLines: 1,
@@ -317,7 +320,7 @@ class _CatalogCardState extends State<_CatalogCard> {
                         Text(
                           'Rp ${_fmt(widget.book.harga.toInt())}',
                           style: const TextStyle(
-                            color: Color(0xFFB8973A),
+                            color: AppColors.goldBright,
                             fontSize: 13,
                             fontWeight: FontWeight.w700,
                           ),

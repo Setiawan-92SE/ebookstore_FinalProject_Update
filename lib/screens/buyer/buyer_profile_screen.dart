@@ -2,6 +2,13 @@ import 'package:flutter/material.dart';
 import '../../models/user.dart';
 import '../welcome_screen.dart';
 import 'buyer_wishlist_screen.dart';
+import 'buyer_orders_screen.dart';
+import '../shared/edit_profile_screen.dart';
+import '../shared/notifications_screen.dart';
+import '../shared/help_screen.dart';
+import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_spacing.dart';
+import '../../../core/theme/app_shape.dart';
 
 class BuyerProfileScreen extends StatelessWidget {
   final User currentUser;
@@ -10,17 +17,17 @@ class BuyerProfileScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF0F0F0F),
+      backgroundColor: AppColors.inkDeep,
       body: SafeArea(
           child: ListView(
               padding: const EdgeInsets.fromLTRB(24, 24, 24, 40),
               children: [
             const Text('Profil',
                 style: TextStyle(
-                    color: Colors.white,
+                    color: AppColors.textPrimary,
                     fontSize: 24,
                     fontWeight: FontWeight.w700)),
-            const SizedBox(height: 28),
+            SizedBox(height: AppSpacing.xxl),
             Center(
                 child: Column(children: [
               Container(
@@ -28,42 +35,42 @@ class BuyerProfileScreen extends StatelessWidget {
                   height: 90,
                   decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      color: const Color(0xFF1A1A1A),
+                      color: AppColors.inkSurface,
                       border: Border.all(
-                          color: const Color(0xFFB8973A), width: 2.5)),
+                          color: AppColors.goldBright, width: 2.5)),
                   child: const Icon(Icons.person,
-                      color: Color(0xFFB8973A), size: 44)),
-              const SizedBox(height: 12),
+                      color: AppColors.goldBright, size: 44)),
+              SizedBox(height: AppSpacing.md),
               Text(currentUser.nama,
                   style: const TextStyle(
-                      color: Colors.white,
+                      color: AppColors.textPrimary,
                       fontSize: 20,
                       fontWeight: FontWeight.w700)),
               const SizedBox(height: 4),
               Text(currentUser.email,
                   style: TextStyle(
-                      color: Colors.white.withValues(alpha: 0.4),
+                      color: AppColors.textPrimary.withOpacity(0.4),
                       fontSize: 13)),
               const SizedBox(height: 10),
               Container(
                   padding:
                       const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
                   decoration: BoxDecoration(
-                      color: const Color(0xFFB8973A).withValues(alpha: 0.12),
+                      color: AppColors.goldBright.withOpacity(0.12),
                       borderRadius: BorderRadius.circular(20),
                       border: Border.all(
                           color:
-                              const Color(0xFFB8973A).withValues(alpha: 0.3))),
+                              AppColors.goldBright.withOpacity(0.3))),
                   child: const Text('📚 Buyer',
                       style: TextStyle(
-                          color: Color(0xFFB8973A),
+                          color: AppColors.goldBright,
                           fontSize: 12,
                           fontWeight: FontWeight.w600))),
             ])),
-            const SizedBox(height: 28),
-            const Text('Akun Saya',
+            SizedBox(height: AppSpacing.xxl),
+            Text('Akun Saya',
                 style: TextStyle(
-                    color: Colors.white60,
+                    color: AppColors.textPrimary.withOpacity(0.6),
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
                     letterSpacing: 0.5)),
@@ -79,49 +86,70 @@ class BuyerProfileScreen extends StatelessWidget {
             _Tile(
                 icon: Icons.receipt_long_outlined,
                 label: 'Riwayat Pesanan',
-                onTap: () {}),
+                onTap: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (_) =>
+                            BuyerOrdersScreen(currentUser: currentUser)))),
             _Tile(
-                icon: Icons.person_outline, label: 'Edit Profil', onTap: () {}),
+                icon: Icons.person_outline,
+                label: 'Edit Profil',
+                onTap: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (_) => EditProfileScreen(
+                            currentUser: currentUser)))),
             _Tile(
                 icon: Icons.notifications_outlined,
                 label: 'Notifikasi',
-                onTap: () {}),
+                onTap: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (_) =>
+                            const NotificationsScreen(role: 'buyer')))),
             const SizedBox(height: 20),
-            const Text('Lainnya',
+            Text('Lainnya',
                 style: TextStyle(
-                    color: Colors.white60,
+                    color: AppColors.textPrimary.withOpacity(0.6),
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
                     letterSpacing: 0.5)),
             const SizedBox(height: 10),
-            _Tile(icon: Icons.help_outline, label: 'Bantuan', onTap: () {}),
+            _Tile(
+                icon: Icons.help_outline,
+                label: 'Bantuan',
+                onTap: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (_) =>
+                            const HelpScreen(role: 'buyer')))),
             _Tile(
                 icon: Icons.logout,
                 label: 'Keluar',
-                iconColor: Colors.red,
-                labelColor: Colors.red,
+                iconColor: AppColors.error,
+                labelColor: AppColors.error,
                 showArrow: false,
                 onTap: () => showDialog(
                     context: context,
                     builder: (ctx) => AlertDialog(
-                            backgroundColor: const Color(0xFF1A1A1A),
+                            backgroundColor: AppColors.inkSurface,
                             title: const Text('Konfirmasi',
-                                style: TextStyle(color: Colors.white)),
-                            content: const Text('Yakin ingin keluar?',
-                                style: TextStyle(color: Colors.white60)),
+                                style: TextStyle(color: AppColors.textPrimary)),
+                            content: Text('Yakin ingin keluar?',
+                                style: TextStyle(color: AppColors.textPrimary.withOpacity(0.6))),
                             actions: [
                               TextButton(
                                   onPressed: () => Navigator.pop(ctx),
                                   child: const Text('Batal',
-                                      style: TextStyle(color: Colors.white54))),
+                                      style: TextStyle(color: AppColors.textSecondary))),
                               ElevatedButton(
                                   style: ElevatedButton.styleFrom(
-                                      backgroundColor: Colors.red,
-                                      foregroundColor: Colors.white,
+                                      backgroundColor: AppColors.error,
+                                      foregroundColor: AppColors.textPrimary,
                                       elevation: 0,
                                       shape: RoundedRectangleBorder(
                                           borderRadius:
-                                              BorderRadius.circular(8))),
+                                              BorderRadius.circular(AppShape.subtle))),
                                   onPressed: () => Navigator.pushAndRemoveUntil(
                                       context,
                                       MaterialPageRoute(
@@ -146,35 +174,35 @@ class _Tile extends StatelessWidget {
       {required this.icon,
       required this.label,
       required this.onTap,
-      this.iconColor = const Color(0xFFB8973A),
-      this.labelColor = Colors.white,
+      this.iconColor = AppColors.goldBright,
+      this.labelColor = AppColors.textPrimary,
       this.showArrow = true});
 
   @override
   Widget build(BuildContext context) => Padding(
       padding: const EdgeInsets.only(bottom: 8),
       child: Material(
-          color: const Color(0xFF1A1A1A),
-          borderRadius: BorderRadius.circular(12),
+          color: AppColors.inkSurface,
+          borderRadius: AppShape.inputRadius,
           child: InkWell(
               onTap: onTap,
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: AppShape.inputRadius,
               child: Container(
                   padding:
-                      const EdgeInsets.symmetric(horizontal: 16, vertical: 15),
+                      EdgeInsets.symmetric(horizontal: AppSpacing.lg, vertical: 15),
                   decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: AppShape.inputRadius,
                       border: Border.all(
                           color:
-                              const Color(0xFFB8973A).withValues(alpha: 0.1))),
+                              AppColors.goldBright.withOpacity(0.1))),
                   child: Row(children: [
                     Icon(icon, color: iconColor, size: 20),
-                    const SizedBox(width: 14),
+                    SizedBox(width: AppSpacing.md),
                     Expanded(
                         child: Text(label,
                             style: TextStyle(color: labelColor, fontSize: 15))),
                     if (showArrow)
                       Icon(Icons.arrow_forward_ios,
-                          color: Colors.white.withValues(alpha: 0.2), size: 14),
+                          color: AppColors.textPrimary.withOpacity(0.2), size: 14),
                   ])))));
 }

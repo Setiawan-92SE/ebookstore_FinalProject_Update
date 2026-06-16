@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import '../../../core/theme/app_colors.dart';
 import '../../models/user.dart';
 import 'admin_dashboard_screen.dart';
 import 'admin_users_screen.dart';
@@ -43,30 +44,30 @@ class _AdminMainScreenState extends State<AdminMainScreen> {
     return Scaffold(
       body: IndexedStack(index: _idx, children: _screens),
       bottomNavigationBar: NavigationBar(
-        backgroundColor: const Color(0xFF0F0F0F),
-        indicatorColor: const Color(0xFFB8973A).withValues(alpha: 0.2),
+        backgroundColor: AppColors.inkDeep,
+        indicatorColor: AppColors.goldBright.withOpacity(0.2),
         selectedIndex: _idx,
         onDestinationSelected: (i) => setState(() => _idx = i),
         labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
         destinations: const [
           NavigationDestination(
             icon: Icon(Icons.dashboard_outlined),
-            selectedIcon: Icon(Icons.dashboard, color: Color(0xFFB8973A)),
+            selectedIcon: Icon(Icons.dashboard, color: AppColors.goldBright),
             label: 'Dashboard',
           ),
           NavigationDestination(
             icon: Icon(Icons.group_outlined),
-            selectedIcon: Icon(Icons.group, color: Color(0xFFB8973A)),
+            selectedIcon: Icon(Icons.group, color: AppColors.goldBright),
             label: 'Pengguna',
           ),
           NavigationDestination(
             icon: Icon(Icons.menu_book_outlined),
-            selectedIcon: Icon(Icons.menu_book, color: Color(0xFFB8973A)),
+            selectedIcon: Icon(Icons.menu_book, color: AppColors.goldBright),
             label: 'Daftar Buku',
           ),
           NavigationDestination(
             icon: Icon(Icons.manage_accounts_outlined),
-            selectedIcon: Icon(Icons.manage_accounts, color: Color(0xFFB8973A)),
+            selectedIcon: Icon(Icons.manage_accounts, color: AppColors.goldBright),
             label: 'Profil',
           ),
         ],

@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import '../../viewmodels/seller/seller_auth_viewmodel.dart';
 import 'seller_main_screen.dart';
+import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_spacing.dart';
+import '../../../core/theme/app_shape.dart';
 
 /// SellerAuthScreen — Login & Daftar Seller (terhubung SQLite)
 /// Path: lib/screens/seller/seller_auth_screen.dart
@@ -104,36 +107,36 @@ class _SellerAuthScreenState extends State<SellerAuthScreen>
   void _showSnack(String msg, {bool isError = false}) {
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
       content: Text(msg),
-      backgroundColor: isError ? Colors.red.shade700 : const Color(0xFFB8973A),
+      backgroundColor: isError ? AppColors.error : AppColors.goldBright,
       behavior: SnackBarBehavior.floating,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+      shape: RoundedRectangleBorder(borderRadius: AppShape.inputRadius),
     ));
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF0F0F0F),
+      backgroundColor: AppColors.inkDeep,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios, color: Colors.white, size: 20),
+          icon: const Icon(Icons.arrow_back_ios, color: AppColors.textPrimary, size: 20),
           onPressed: () => Navigator.pop(context),
         ),
         title: Row(children: [
           const Icon(Icons.storefront_outlined,
-              color: Color(0xFFB8973A), size: 20),
+              color: AppColors.goldBright, size: 20),
           const SizedBox(width: 8),
           const Text('Seller',
               style:
-                  TextStyle(color: Colors.white, fontWeight: FontWeight.w600)),
+                  TextStyle(color: AppColors.textPrimary, fontWeight: FontWeight.w600)),
         ]),
       ),
       body: Column(
         children: [
           _DemoHint(text: 'Demo: seller@demo.com  /  seller123'),
-          const SizedBox(height: 10),
+          const SizedBox(height: AppSpacing.sm),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 28),
             child: _TabBar(controller: _tabController),
@@ -191,20 +194,20 @@ class _DemoHint extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 28, vertical: 4),
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: AppSpacing.sm),
       decoration: BoxDecoration(
-        color: const Color(0xFFB8973A).withValues(alpha: 0.08),
-        borderRadius: BorderRadius.circular(10),
+        color: AppColors.goldBright.withOpacity(0.08),
+        borderRadius: AppShape.inputRadius,
         border:
-            Border.all(color: const Color(0xFFB8973A).withValues(alpha: 0.25)),
+            Border.all(color: AppColors.goldBright.withOpacity(0.25)),
       ),
       child: Row(
         children: [
-          const Icon(Icons.info_outline, color: Color(0xFFB8973A), size: 16),
+          const Icon(Icons.info_outline, color: AppColors.goldBright, size: 16),
           const SizedBox(width: 8),
           Expanded(
             child: Text(text,
-                style: const TextStyle(color: Color(0xFFB8973A), fontSize: 12)),
+                style: const TextStyle(color: AppColors.goldBright, fontSize: 12)),
           ),
         ],
       ),
@@ -222,19 +225,19 @@ class _TabBar extends StatelessWidget {
       height: 46,
       padding: const EdgeInsets.all(4),
       decoration: BoxDecoration(
-        color: const Color(0xFF1A1A1A),
-        borderRadius: BorderRadius.circular(12),
+        color: AppColors.inkSurface,
+        borderRadius: AppShape.cardRadius,
         border:
-            Border.all(color: const Color(0xFFB8973A).withValues(alpha: 0.15)),
+            Border.all(color: AppColors.goldBright.withOpacity(0.15)),
       ),
       child: TabBar(
         controller: controller,
         indicatorSize: TabBarIndicatorSize.tab,
         indicator: BoxDecoration(
-            color: const Color(0xFFB8973A),
-            borderRadius: BorderRadius.circular(8)),
-        labelColor: Colors.black,
-        unselectedLabelColor: Colors.white54,
+            color: AppColors.goldBright,
+            borderRadius: AppShape.buttonRadius),
+        labelColor: AppColors.inkDeep,
+        unselectedLabelColor: AppColors.textSecondary,
         labelStyle: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
         tabs: const [Tab(text: 'Login'), Tab(text: 'Daftar')],
       ),
@@ -258,14 +261,14 @@ class _LoginTab extends StatelessWidget {
     required this.loading,
     required this.onToggle,
     required this.onLogin,
-    this.loginTitle = 'Selamat Datang\nKembali 👋',
+    this.loginTitle = 'Selamat Datang\nKembali \u{1F44B}',
     this.loginSub = 'Login untuk mengelola toko buku Anda.',
   });
 
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
-      padding: EdgeInsets.fromLTRB(28, 24, 28, MediaQuery.of(context).viewInsets.bottom + 40),
+      padding: EdgeInsets.fromLTRB(28, AppSpacing.xxl, 28, MediaQuery.of(context).viewInsets.bottom + 40),
       child: Form(
         key: formKey,
         child: Column(
@@ -273,15 +276,15 @@ class _LoginTab extends StatelessWidget {
           children: [
             Text(loginTitle,
                 style: const TextStyle(
-                    color: Colors.white,
+                    color: AppColors.textPrimary,
                     fontSize: 26,
                     fontWeight: FontWeight.w700,
                     height: 1.3)),
             const SizedBox(height: 8),
             Text(loginSub,
                 style: TextStyle(
-                    color: Colors.white.withValues(alpha: 0.45), fontSize: 14)),
-            const SizedBox(height: 28),
+                    color: AppColors.textPrimary.withOpacity(0.45), fontSize: 14)),
+            const SizedBox(height: AppSpacing.xxl),
             _Field(
                 controller: emailCtrl,
                 label: 'Email',
@@ -289,7 +292,7 @@ class _LoginTab extends StatelessWidget {
                 keyboardType: TextInputType.emailAddress,
                 validator: (v) =>
                     v == null || !v.contains('@') ? 'Email tidak valid' : null),
-            const SizedBox(height: 14),
+            const SizedBox(height: AppSpacing.md),
             _Field(
                 controller: passCtrl,
                 label: 'Password',
@@ -298,7 +301,7 @@ class _LoginTab extends StatelessWidget {
                 suffixIcon: _EyeBtn(obscure: obscure, onTap: onToggle),
                 validator: (v) =>
                     v == null || v.length < 6 ? 'Min. 6 karakter' : null),
-            const SizedBox(height: 28),
+            const SizedBox(height: AppSpacing.xxl),
             _GoldBtn(label: 'Login', loading: loading, onPressed: onLogin),
           ],
         ),
@@ -341,7 +344,7 @@ class _RegisterTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
-      padding: EdgeInsets.fromLTRB(28, 24, 28, MediaQuery.of(context).viewInsets.bottom + 40),
+      padding: EdgeInsets.fromLTRB(28, AppSpacing.xxl, 28, MediaQuery.of(context).viewInsets.bottom + 40),
       child: Form(
         key: formKey,
         child: Column(
@@ -349,22 +352,22 @@ class _RegisterTab extends StatelessWidget {
           children: [
             Text(registerTitle,
                 style: const TextStyle(
-                    color: Colors.white,
+                    color: AppColors.textPrimary,
                     fontSize: 26,
                     fontWeight: FontWeight.w700,
                     height: 1.3)),
             const SizedBox(height: 8),
             Text(registerSub,
                 style: TextStyle(
-                    color: Colors.white.withValues(alpha: 0.45), fontSize: 14)),
-            const SizedBox(height: 28),
+                    color: AppColors.textPrimary.withOpacity(0.45), fontSize: 14)),
+            const SizedBox(height: AppSpacing.xxl),
             _Field(
                 controller: nameCtrl,
                 label: 'Nama Lengkap',
                 icon: Icons.person_outline,
                 validator: (v) =>
                     v == null || v.isEmpty ? 'Nama wajib diisi' : null),
-            const SizedBox(height: 14),
+            const SizedBox(height: AppSpacing.md),
             _Field(
                 controller: emailCtrl,
                 label: 'Email',
@@ -372,7 +375,7 @@ class _RegisterTab extends StatelessWidget {
                 keyboardType: TextInputType.emailAddress,
                 validator: (v) =>
                     v == null || !v.contains('@') ? 'Email tidak valid' : null),
-            const SizedBox(height: 14),
+            const SizedBox(height: AppSpacing.md),
             _Field(
                 controller: phoneCtrl,
                 label: 'Nomor HP',
@@ -380,7 +383,7 @@ class _RegisterTab extends StatelessWidget {
                 keyboardType: TextInputType.phone,
                 validator: (v) =>
                     v == null || v.length < 10 ? 'Nomor HP tidak valid' : null),
-            const SizedBox(height: 14),
+            const SizedBox(height: AppSpacing.md),
             _Field(
                 controller: passCtrl,
                 label: 'Password',
@@ -389,7 +392,7 @@ class _RegisterTab extends StatelessWidget {
                 suffixIcon: _EyeBtn(obscure: obscure, onTap: onTogglePass),
                 validator: (v) =>
                     v == null || v.length < 6 ? 'Min. 6 karakter' : null),
-            const SizedBox(height: 14),
+            const SizedBox(height: AppSpacing.md),
             _Field(
                 controller: confirmCtrl,
                 label: 'Konfirmasi Password',
@@ -399,7 +402,7 @@ class _RegisterTab extends StatelessWidget {
                     _EyeBtn(obscure: confirmObscure, onTap: onToggleConfirm),
                 validator: (v) =>
                     v != passRef.text ? 'Password tidak cocok' : null),
-            const SizedBox(height: 28),
+            const SizedBox(height: AppSpacing.xxl),
             _GoldBtn(
                 label: 'Daftar Sekarang',
                 loading: loading,
@@ -436,31 +439,31 @@ class _Field extends StatelessWidget {
       controller: controller,
       obscureText: obscure,
       keyboardType: keyboardType,
-      style: const TextStyle(color: Colors.white, fontSize: 15),
+      style: const TextStyle(color: AppColors.textPrimary, fontSize: 15),
       validator: validator,
       decoration: InputDecoration(
         labelText: label,
         labelStyle: TextStyle(
-            color: Colors.white.withValues(alpha: 0.45), fontSize: 14),
-        prefixIcon: Icon(icon, color: Colors.white38, size: 20),
+            color: AppColors.textPrimary.withOpacity(0.45), fontSize: 14),
+        prefixIcon: Icon(icon, color: AppColors.textSecondary, size: 20),
         suffixIcon: suffixIcon,
         filled: true,
-        fillColor: const Color(0xFF1A1A1A),
+        fillColor: AppColors.inkSurface,
         contentPadding:
             const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
         enabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: AppShape.inputRadius,
             borderSide: BorderSide(
-                color: const Color(0xFFB8973A).withValues(alpha: 0.2))),
+                color: AppColors.goldBright.withOpacity(0.2))),
         focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(12),
-            borderSide: const BorderSide(color: Color(0xFFB8973A), width: 1.5)),
+            borderRadius: AppShape.inputRadius,
+            borderSide: const BorderSide(color: AppColors.goldBright, width: 1.5)),
         errorBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(12),
-            borderSide: BorderSide(color: Colors.red.shade400)),
+            borderRadius: AppShape.inputRadius,
+            borderSide: const BorderSide(color: AppColors.error)),
         focusedErrorBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(12),
-            borderSide: BorderSide(color: Colors.red.shade400, width: 1.5)),
+            borderRadius: AppShape.inputRadius,
+            borderSide: const BorderSide(color: AppColors.error, width: 1.5)),
       ),
     );
   }
@@ -475,7 +478,7 @@ class _EyeBtn extends StatelessWidget {
   Widget build(BuildContext context) => IconButton(
         icon: Icon(
             obscure ? Icons.visibility_off_outlined : Icons.visibility_outlined,
-            color: Colors.white38,
+            color: AppColors.textSecondary,
             size: 20),
         onPressed: onTap,
       );
@@ -496,12 +499,12 @@ class _GoldBtn extends StatelessWidget {
       child: ElevatedButton(
         onPressed: loading ? null : onPressed,
         style: ElevatedButton.styleFrom(
-          backgroundColor: const Color(0xFFB8973A),
-          foregroundColor: Colors.black,
+          backgroundColor: AppColors.goldBright,
+          foregroundColor: AppColors.inkDeep,
           disabledBackgroundColor:
-              const Color(0xFFB8973A).withValues(alpha: 0.4),
+              AppColors.goldBright.withOpacity(0.4),
           shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+              RoundedRectangleBorder(borderRadius: AppShape.buttonRadius),
           elevation: 0,
         ),
         child: loading
@@ -509,7 +512,7 @@ class _GoldBtn extends StatelessWidget {
                 width: 22,
                 height: 22,
                 child: CircularProgressIndicator(
-                    color: Colors.black, strokeWidth: 2.5))
+                    color: AppColors.inkDeep, strokeWidth: 2.5))
             : Text(label,
                 style:
                     const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),

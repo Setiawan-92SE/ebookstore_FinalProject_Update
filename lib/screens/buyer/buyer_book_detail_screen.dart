@@ -2,11 +2,10 @@ import 'package:flutter/material.dart';
 import '../../models/book.dart';
 import '../../models/user.dart';
 import '../../viewmodels/buyer/buyer_book_detail_viewmodel.dart';
+import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_spacing.dart';
+import '../../../core/theme/app_shape.dart';
 
-// ═══════════════════════════════════════════════════════════════════════════
-// BOOK DETAIL
-// Path: lib/screens/buyer/buyer_book_detail_screen.dart
-// ═══════════════════════════════════════════════════════════════════════════
 class BuyerBookDetailScreen extends StatefulWidget {
   final Book book;
   final User currentUser;
@@ -49,28 +48,28 @@ class _BuyerBookDetailScreenState extends State<BuyerBookDetailScreen> {
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         content: const Text('Ditambahkan ke keranjang!'),
-        backgroundColor: const Color(0xFFB8973A),
+        backgroundColor: AppColors.goldBright,
         behavior: SnackBarBehavior.floating,
         shape:
-            RoundedRectangleBorder(borderRadius: BorderRadius.circular(10))));
+            RoundedRectangleBorder(borderRadius: AppShape.inputRadius)));
   }
 
   @override
   Widget build(BuildContext context) {
     final b = widget.book;
     return Scaffold(
-      backgroundColor: const Color(0xFF0F0F0F),
+      backgroundColor: AppColors.inkDeep,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
         leading: IconButton(
             icon:
-                const Icon(Icons.arrow_back_ios, color: Colors.white, size: 20),
+                const Icon(Icons.arrow_back_ios, color: AppColors.textPrimary, size: 20),
             onPressed: () => Navigator.pop(context)),
         actions: [
           IconButton(
               icon: Icon(_viewModel.inWish ? Icons.favorite : Icons.favorite_border,
-                  color: _viewModel.inWish ? Colors.red : const Color(0xFFB8973A)),
+                  color: _viewModel.inWish ? AppColors.error : AppColors.goldBright),
               onPressed: _toggleWish)
         ],
       ),
@@ -78,80 +77,78 @@ class _BuyerBookDetailScreenState extends State<BuyerBookDetailScreen> {
           child: ListView(
               padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
               children: [
-            // Cover
             Center(
                 child: Container(
                     width: 160,
                     height: 200,
                     decoration: BoxDecoration(
-                        color: const Color(0xFFB8973A).withValues(alpha: 0.1),
-                        borderRadius: BorderRadius.circular(16),
+                        color: AppColors.goldBright.withOpacity(0.1),
+                        borderRadius: AppShape.inputRadius,
                         border: Border.all(
-                            color: const Color(0xFFB8973A)
-                                .withValues(alpha: 0.2))),
+                            color: AppColors.goldBright
+                                .withOpacity(0.2))),
                     child: const Icon(Icons.menu_book,
-                        color: Color(0xFFB8973A), size: 80))),
-            const SizedBox(height: 24),
+                        color: AppColors.goldBright, size: 80))),
+            SizedBox(height: AppSpacing.xl),
             Text(b.judul,
                 style: const TextStyle(
-                    color: Colors.white,
+                    color: AppColors.textPrimary,
                     fontSize: 22,
                     fontWeight: FontWeight.w700),
                 textAlign: TextAlign.center),
             const SizedBox(height: 6),
             Text(b.penulis,
                 style: TextStyle(
-                    color: Colors.white.withValues(alpha: 0.5), fontSize: 15),
+                    color: AppColors.textPrimary.withOpacity(0.5), fontSize: 15),
                 textAlign: TextAlign.center),
-            const SizedBox(height: 12),
+            SizedBox(height: AppSpacing.md),
             Row(mainAxisAlignment: MainAxisAlignment.center, children: [
               _InfoChip(label: b.kategori, icon: Icons.label_outline),
-              const SizedBox(width: 8),
+              SizedBox(width: AppSpacing.sm),
               _InfoChip(
                   label: 'Stok: ${b.stok}', icon: Icons.inventory_2_outlined),
             ]),
-            const SizedBox(height: 20),
+            SizedBox(height: AppSpacing.xl),
             Container(
-                padding: const EdgeInsets.all(16),
+                padding: EdgeInsets.all(AppSpacing.lg),
                 decoration: BoxDecoration(
-                    color: const Color(0xFF1A1A1A),
-                    borderRadius: BorderRadius.circular(14),
+                    color: AppColors.inkSurface,
+                    borderRadius: AppShape.inputRadius,
                     border: Border.all(
                         color:
-                            const Color(0xFFB8973A).withValues(alpha: 0.12))),
+                            AppColors.goldBright.withOpacity(0.12))),
                 child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       const Text('Deskripsi',
                           style: TextStyle(
-                              color: Colors.white,
+                              color: AppColors.textPrimary,
                               fontSize: 15,
                               fontWeight: FontWeight.w600)),
-                      const SizedBox(height: 8),
+                      SizedBox(height: AppSpacing.sm),
                       Text(b.deskripsi,
                           style: TextStyle(
-                              color: Colors.white.withValues(alpha: 0.6),
+                              color: AppColors.textPrimary.withOpacity(0.6),
                               fontSize: 14,
                               height: 1.6)),
                     ])),
-            const SizedBox(height: 20),
-            // Qty selector
+            SizedBox(height: AppSpacing.xl),
             Row(mainAxisAlignment: MainAxisAlignment.center, children: [
               IconButton(
                   onPressed: () {
                     if (_viewModel.qty > 1) _viewModel.setQty(_viewModel.qty - 1);
                   },
                   icon: const Icon(Icons.remove_circle_outline,
-                      color: Color(0xFFB8973A), size: 28)),
+                      color: AppColors.goldBright, size: 28)),
               Container(
                   width: 48,
                   padding: const EdgeInsets.symmetric(vertical: 8),
                   decoration: BoxDecoration(
-                      color: const Color(0xFF1A1A1A),
-                      borderRadius: BorderRadius.circular(8)),
+                      color: AppColors.inkSurface,
+                      borderRadius: BorderRadius.circular(AppShape.subtle)),
                   child: Text('${_viewModel.qty}',
                       style: const TextStyle(
-                          color: Colors.white,
+                          color: AppColors.textPrimary,
                           fontSize: 18,
                           fontWeight: FontWeight.w700),
                       textAlign: TextAlign.center)),
@@ -160,16 +157,16 @@ class _BuyerBookDetailScreenState extends State<BuyerBookDetailScreen> {
                     if (_viewModel.qty < b.stok) _viewModel.setQty(_viewModel.qty + 1);
                   },
                   icon: const Icon(Icons.add_circle_outline,
-                      color: Color(0xFFB8973A), size: 28)),
+                      color: AppColors.goldBright, size: 28)),
             ]),
-            const SizedBox(height: 8),
+            SizedBox(height: AppSpacing.sm),
             Text('Total: Rp ${_fmt((b.harga * _viewModel.qty).toInt())}',
                 style: const TextStyle(
-                    color: Colors.white,
+                    color: AppColors.textPrimary,
                     fontSize: 18,
                     fontWeight: FontWeight.w700),
                 textAlign: TextAlign.center),
-            const SizedBox(height: 20),
+            SizedBox(height: AppSpacing.xl),
             ElevatedButton.icon(
                 onPressed: _viewModel.inCart ? null : _addToCart,
                 icon: Icon(_viewModel.inCart ? Icons.check : Icons.shopping_cart_outlined,
@@ -178,12 +175,12 @@ class _BuyerBookDetailScreenState extends State<BuyerBookDetailScreen> {
                     _viewModel.inCart ? 'Sudah di Keranjang' : 'Tambah ke Keranjang'),
                 style: ElevatedButton.styleFrom(
                     backgroundColor: _viewModel.inCart
-                        ? Colors.green.shade700
-                        : const Color(0xFFB8973A),
-                    foregroundColor: _viewModel.inCart ? Colors.white : Colors.black,
+                        ? AppColors.success
+                        : AppColors.goldBright,
+                    foregroundColor: _viewModel.inCart ? AppColors.textPrimary : AppColors.inkDeep,
                     minimumSize: const Size(double.infinity, 52),
                     shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12)),
+                        borderRadius: AppShape.buttonRadius),
                     elevation: 0)),
           ])),
     );
@@ -208,14 +205,14 @@ class _InfoChip extends StatelessWidget {
   Widget build(BuildContext context) => Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       decoration: BoxDecoration(
-          color: const Color(0xFFB8973A).withValues(alpha: 0.1),
+          color: AppColors.goldBright.withOpacity(0.1),
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
-              color: const Color(0xFFB8973A).withValues(alpha: 0.25))),
+              color: AppColors.goldBright.withOpacity(0.25))),
       child: Row(mainAxisSize: MainAxisSize.min, children: [
-        Icon(icon, color: const Color(0xFFB8973A), size: 14),
+        Icon(icon, color: AppColors.goldBright, size: 14),
         const SizedBox(width: 4),
         Text(label,
-            style: const TextStyle(color: Color(0xFFB8973A), fontSize: 12)),
+            style: const TextStyle(color: AppColors.goldBright, fontSize: 12)),
       ]));
 }

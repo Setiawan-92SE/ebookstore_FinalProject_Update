@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import '../../viewmodels/seller/seller_book_list_viewmodel.dart';
 import '../../models/book.dart';
 import '../../models/user.dart';
+import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_spacing.dart';
+import '../../../core/theme/app_shape.dart';
 
 /// SellerBookListScreen — "Buku Saya" untuk Seller
 /// Buku yang ditambah otomatis status 'pending' menunggu approval admin
@@ -70,13 +73,13 @@ class _SellerBookListScreenState extends State<SellerBookListScreen>
       context: context,
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setDlg) => AlertDialog(
-          backgroundColor: const Color(0xFF1A1A1A),
+          backgroundColor: AppColors.inkSurface,
           insetPadding:
-              const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
+              const EdgeInsets.symmetric(horizontal: 16, vertical: AppSpacing.xxl),
           title: Text(
             isEdit ? 'Edit Buku' : 'Tambah Buku Baru',
             style: const TextStyle(
-                color: Colors.white, fontSize: 16, fontWeight: FontWeight.w700),
+                color: AppColors.textPrimary, fontSize: 16, fontWeight: FontWeight.w700),
           ),
           content: SizedBox(
             width: double.maxFinite,
@@ -88,68 +91,68 @@ class _SellerBookListScreenState extends State<SellerBookListScreen>
                         const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                     margin: const EdgeInsets.only(bottom: 14),
                     decoration: BoxDecoration(
-                      color: Colors.orange.withValues(alpha: 0.08),
+                      color: AppColors.warning.withOpacity(0.08),
                       borderRadius: BorderRadius.circular(8),
                       border: Border.all(
-                          color: Colors.orange.withValues(alpha: 0.3)),
+                          color: AppColors.warning.withOpacity(0.3)),
                     ),
                     child: const Row(children: [
-                      Icon(Icons.info_outline, color: Colors.orange, size: 14),
+                      Icon(Icons.info_outline, color: AppColors.warning, size: 14),
                       SizedBox(width: 6),
                       Expanded(
                           child: Text(
                         'Buku akan berstatus Pending hingga disetujui Admin.',
-                        style: TextStyle(color: Colors.orange, fontSize: 11),
+                        style: TextStyle(color: AppColors.warning, fontSize: 11),
                       )),
                     ]),
                   ),
                 _DlgField(
                     ctrl: judulCtrl, label: 'Judul Buku', icon: Icons.title),
-                const SizedBox(height: 10),
+                const SizedBox(height: AppSpacing.sm),
                 _DlgField(
                     ctrl: penulisCtrl,
                     label: 'Penulis',
                     icon: Icons.person_outline),
-                const SizedBox(height: 10),
+                const SizedBox(height: AppSpacing.sm),
                 DropdownButtonFormField<String>(
                   value: categories.contains(selectedKat)
                       ? selectedKat
                       : (categories.isNotEmpty ? categories.first : null),
-                  dropdownColor: const Color(0xFF1A1A1A),
-                  style: const TextStyle(color: Colors.white, fontSize: 14),
+                  dropdownColor: AppColors.inkSurface,
+                  style: const TextStyle(color: AppColors.textPrimary, fontSize: 14),
                   decoration: InputDecoration(
                     labelText: 'Kategori',
                     labelStyle: TextStyle(
-                        color: Colors.white.withValues(alpha: 0.45),
+                        color: AppColors.textPrimary.withOpacity(0.45),
                         fontSize: 13),
                     prefixIcon: const Icon(Icons.label_outline,
-                        color: Colors.white38, size: 18),
+                        color: AppColors.textSecondary, size: 18),
                     filled: true,
-                    fillColor: const Color(0xFF0F0F0F),
+                    fillColor: AppColors.inkDeep,
                     contentPadding: const EdgeInsets.symmetric(
                         horizontal: 14, vertical: 12),
                     enabledBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(10),
+                        borderRadius: AppShape.inputRadius,
                         borderSide: BorderSide(
-                            color: const Color(0xFFB8973A)
-                                .withValues(alpha: 0.2))),
+                            color: AppColors.goldBright
+                                .withOpacity(0.2))),
                     focusedBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(10),
+                        borderRadius: AppShape.inputRadius,
                         borderSide: const BorderSide(
-                            color: Color(0xFFB8973A), width: 1.5)),
+                            color: AppColors.goldBright, width: 1.5)),
                   ),
                   items: categories
                       .map((c) => DropdownMenuItem(
                             value: c,
                             child: Text(c,
                                 style: const TextStyle(
-                                    color: Colors.white, fontSize: 14)),
+                                    color: AppColors.textPrimary, fontSize: 14)),
                           ))
                       .toList(),
                   onChanged: (v) =>
                       setDlg(() => selectedKat = v ?? selectedKat),
                 ),
-                const SizedBox(height: 10),
+                const SizedBox(height: AppSpacing.sm),
                 Row(children: [
                   Expanded(
                       child: _DlgField(
@@ -157,7 +160,7 @@ class _SellerBookListScreenState extends State<SellerBookListScreen>
                           label: 'Harga (Rp)',
                           icon: Icons.attach_money,
                           keyType: TextInputType.number)),
-                  const SizedBox(width: 10),
+                  const SizedBox(width: AppSpacing.sm),
                   Expanded(
                       child: _DlgField(
                           ctrl: stokCtrl,
@@ -165,7 +168,7 @@ class _SellerBookListScreenState extends State<SellerBookListScreen>
                           icon: Icons.inventory_2_outlined,
                           keyType: TextInputType.number)),
                 ]),
-                const SizedBox(height: 10),
+                const SizedBox(height: AppSpacing.sm),
                 _DlgField(
                     ctrl: deskCtrl,
                     label: 'Deskripsi',
@@ -178,15 +181,15 @@ class _SellerBookListScreenState extends State<SellerBookListScreen>
             TextButton(
               onPressed: () => Navigator.pop(ctx),
               child:
-                  const Text('Batal', style: TextStyle(color: Colors.white54)),
+                  const Text('Batal', style: TextStyle(color: AppColors.textSecondary)),
             ),
             ElevatedButton(
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFFB8973A),
-                foregroundColor: Colors.black,
+                backgroundColor: AppColors.goldBright,
+                foregroundColor: AppColors.inkDeep,
                 elevation: 0,
                 shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(8)),
+                    borderRadius: AppShape.buttonRadius),
               ),
               onPressed: () async {
                 final judul = judulCtrl.text.trim();
@@ -228,24 +231,24 @@ class _SellerBookListScreenState extends State<SellerBookListScreen>
     final ok = await showDialog<bool>(
           context: context,
           builder: (ctx) => AlertDialog(
-            backgroundColor: const Color(0xFF1A1A1A),
+            backgroundColor: AppColors.inkSurface,
             title: const Text('Hapus Buku?',
-                style: TextStyle(color: Colors.white, fontSize: 15)),
+                style: TextStyle(color: AppColors.textPrimary, fontSize: 15)),
             content: Text('"${book.judul}" akan dihapus permanen.',
                 style: TextStyle(
-                    color: Colors.white.withValues(alpha: 0.6), fontSize: 13)),
+                    color: AppColors.textPrimary.withOpacity(0.6), fontSize: 13)),
             actions: [
               TextButton(
                   onPressed: () => Navigator.pop(ctx, false),
                   child: const Text('Batal',
-                      style: TextStyle(color: Colors.white54))),
+                      style: TextStyle(color: AppColors.textSecondary))),
               ElevatedButton(
                 style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.red,
-                    foregroundColor: Colors.white,
+                    backgroundColor: AppColors.error,
+                    foregroundColor: AppColors.textPrimary,
                     elevation: 0,
                     shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(8))),
+                        borderRadius: AppShape.buttonRadius)),
                 onPressed: () => Navigator.pop(ctx, true),
                 child: const Text('Hapus'),
               ),
@@ -262,15 +265,15 @@ class _SellerBookListScreenState extends State<SellerBookListScreen>
   void _snack(String msg, {bool err = false}) =>
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         content: Text(msg),
-        backgroundColor: err ? Colors.red.shade700 : const Color(0xFFB8973A),
+        backgroundColor: err ? AppColors.error : AppColors.goldBright,
         behavior: SnackBarBehavior.floating,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+        shape: RoundedRectangleBorder(borderRadius: AppShape.inputRadius),
       ));
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF0F0F0F),
+      backgroundColor: AppColors.inkDeep,
       body: SafeArea(
         child: Column(children: [
           // Header
@@ -279,7 +282,7 @@ class _SellerBookListScreenState extends State<SellerBookListScreen>
             child: Row(children: [
               const Text('Buku Saya',
                   style: TextStyle(
-                      color: Colors.white,
+                      color: AppColors.textPrimary,
                       fontSize: 22,
                       fontWeight: FontWeight.w700)),
               const Spacer(),
@@ -287,20 +290,20 @@ class _SellerBookListScreenState extends State<SellerBookListScreen>
                 padding:
                     const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFB8973A).withValues(alpha: 0.12),
+                  color: AppColors.goldBright.withOpacity(0.12),
                   borderRadius: BorderRadius.circular(20),
                   border: Border.all(
-                      color: const Color(0xFFB8973A).withValues(alpha: 0.3)),
+                      color: AppColors.goldBright.withOpacity(0.3)),
                 ),
                 child: Text('${_viewModel.books.length} buku',
                     style: const TextStyle(
-                        color: Color(0xFFB8973A),
+                        color: AppColors.goldBright,
                         fontSize: 12,
                         fontWeight: FontWeight.w600)),
               ),
             ]),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: AppSpacing.md),
           // Status tab filter
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -308,19 +311,19 @@ class _SellerBookListScreenState extends State<SellerBookListScreen>
               height: 42,
               padding: const EdgeInsets.all(3),
               decoration: BoxDecoration(
-                color: const Color(0xFF1A1A1A),
-                borderRadius: BorderRadius.circular(12),
+                color: AppColors.inkSurface,
+                borderRadius: AppShape.cardRadius,
                 border: Border.all(
-                    color: const Color(0xFFB8973A).withValues(alpha: 0.15)),
+                    color: AppColors.goldBright.withOpacity(0.15)),
               ),
               child: TabBar(
                 controller: _tab,
                 indicatorSize: TabBarIndicatorSize.tab,
                 indicator: BoxDecoration(
-                    color: const Color(0xFFB8973A),
+                    color: AppColors.goldBright,
                     borderRadius: BorderRadius.circular(9)),
-                labelColor: Colors.black,
-                unselectedLabelColor: Colors.white54,
+                labelColor: AppColors.inkDeep,
+                unselectedLabelColor: AppColors.textSecondary,
                 labelStyle:
                     const TextStyle(fontWeight: FontWeight.w600, fontSize: 11),
                 onTap: (index) => _viewModel.setSelectedTab(index),
@@ -328,23 +331,23 @@ class _SellerBookListScreenState extends State<SellerBookListScreen>
               ),
             ),
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: AppSpacing.sm),
           // List
           Expanded(
             child: _viewModel.loading
                 ? const Center(
-                    child: CircularProgressIndicator(color: Color(0xFFB8973A)))
+                    child: CircularProgressIndicator(color: AppColors.goldBright))
                 : _viewModel.books.isEmpty
                     ? _EmptyState(onAdd: () => _showAddEditDialog())
                     : RefreshIndicator(
-                        color: const Color(0xFFB8973A),
-                        backgroundColor: const Color(0xFF1A1A1A),
+                        color: AppColors.goldBright,
+                        backgroundColor: AppColors.inkSurface,
                         onRefresh: _viewModel.load,
                         child: ListView.separated(
                           padding: const EdgeInsets.fromLTRB(20, 4, 20, 100),
                           itemCount: _viewModel.books.length,
                           separatorBuilder: (_, __) =>
-                              const SizedBox(height: 12),
+                              const SizedBox(height: AppSpacing.md),
                           itemBuilder: (ctx, i) => _BookCard(
                             book: _viewModel.books[i],
                             onEdit: () =>
@@ -358,8 +361,8 @@ class _SellerBookListScreenState extends State<SellerBookListScreen>
       ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => _showAddEditDialog(),
-        backgroundColor: const Color(0xFFB8973A),
-        foregroundColor: Colors.black,
+        backgroundColor: AppColors.goldBright,
+        foregroundColor: AppColors.inkDeep,
         icon: const Icon(Icons.add, size: 20),
         label: const Text('Ajukan Buku',
             style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13)),
@@ -379,22 +382,22 @@ class _BookCard extends StatelessWidget {
   Color get _statusColor {
     switch (book.status) {
       case 'approved':
-        return Colors.green;
+        return AppColors.success;
       case 'rejected':
-        return Colors.red;
+        return AppColors.error;
       default:
-        return Colors.orange;
+        return AppColors.warning;
     }
   }
 
   String get _statusLabel {
     switch (book.status) {
       case 'approved':
-        return '✅ Disetujui';
+        return '\u2705 Disetujui';
       case 'rejected':
-        return '❌ Ditolak';
+        return '\u274C Ditolak';
       default:
-        return '⏳ Menunggu';
+        return '\u23F3 Menunggu';
     }
   }
 
@@ -413,9 +416,9 @@ class _BookCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: const Color(0xFF1A1A1A),
+        color: AppColors.inkSurface,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: _statusColor.withValues(alpha: 0.25)),
+        border: Border.all(color: _statusColor.withOpacity(0.25)),
       ),
       child: Column(children: [
         Padding(
@@ -426,12 +429,12 @@ class _BookCard extends StatelessWidget {
                 width: 56,
                 height: 72,
                 decoration: BoxDecoration(
-                  color: const Color(0xFFB8973A).withValues(alpha: 0.1),
+                  color: AppColors.goldBright.withOpacity(0.1),
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: const Icon(Icons.menu_book,
-                    color: Color(0xFFB8973A), size: 28)),
-            const SizedBox(width: 12),
+                    color: AppColors.goldBright, size: 28)),
+            const SizedBox(width: AppSpacing.md),
             Expanded(
                 child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -441,7 +444,7 @@ class _BookCard extends StatelessWidget {
                     Expanded(
                       child: Text(book.judul,
                           style: const TextStyle(
-                              color: Colors.white,
+                              color: AppColors.textPrimary,
                               fontSize: 14,
                               fontWeight: FontWeight.w600),
                           maxLines: 2,
@@ -452,7 +455,7 @@ class _BookCard extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(
                           horizontal: 8, vertical: 3),
                       decoration: BoxDecoration(
-                        color: _statusColor.withValues(alpha: 0.12),
+                        color: _statusColor.withOpacity(0.12),
                         borderRadius: BorderRadius.circular(20),
                       ),
                       child: Row(mainAxisSize: MainAxisSize.min, children: [
@@ -469,7 +472,7 @@ class _BookCard extends StatelessWidget {
                   const SizedBox(height: 4),
                   Text(book.penulis,
                       style: TextStyle(
-                          color: Colors.white.withValues(alpha: 0.45),
+                          color: AppColors.textPrimary.withOpacity(0.45),
                           fontSize: 12)),
                   const SizedBox(height: 6),
                   // Chips
@@ -480,7 +483,7 @@ class _BookCard extends StatelessWidget {
                   const SizedBox(height: 6),
                   Text('Rp ${_fmt(book.harga.toInt())}',
                       style: const TextStyle(
-                          color: Color(0xFFB8973A),
+                          color: AppColors.goldBright,
                           fontSize: 15,
                           fontWeight: FontWeight.w700)),
                   if (book.status == 'rejected')
@@ -490,12 +493,12 @@ class _BookCard extends StatelessWidget {
                         padding: const EdgeInsets.symmetric(
                             horizontal: 10, vertical: 5),
                         decoration: BoxDecoration(
-                          color: Colors.red.withValues(alpha: 0.08),
+                          color: AppColors.error.withOpacity(0.08),
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: const Text(
                           'Buku ditolak admin. Edit & ajukan ulang.',
-                          style: TextStyle(color: Colors.red, fontSize: 11),
+                          style: TextStyle(color: AppColors.error, fontSize: 11),
                         ),
                       ),
                     ),
@@ -514,27 +517,27 @@ class _BookCard extends StatelessWidget {
                 icon: const Icon(Icons.edit_outlined, size: 15),
                 label: const Text('Edit'),
                 style: OutlinedButton.styleFrom(
-                  foregroundColor: const Color(0xFFB8973A),
+                  foregroundColor: AppColors.goldBright,
                   side: BorderSide(
-                      color: const Color(0xFFB8973A).withValues(alpha: 0.5)),
+                      color: AppColors.goldBright.withOpacity(0.5)),
                   shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(8)),
+                      borderRadius: AppShape.buttonRadius),
                   textStyle: const TextStyle(
                       fontSize: 12, fontWeight: FontWeight.w600),
                 ),
               ),
             )),
-            const SizedBox(width: 10),
+            const SizedBox(width: AppSpacing.sm),
             SizedBox(
               height: 36,
               width: 38,
               child: OutlinedButton(
                 onPressed: onDelete,
                 style: OutlinedButton.styleFrom(
-                  foregroundColor: Colors.red,
-                  side: BorderSide(color: Colors.red.withValues(alpha: 0.4)),
+                  foregroundColor: AppColors.error,
+                  side: BorderSide(color: AppColors.error.withOpacity(0.4)),
                   shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(8)),
+                      borderRadius: AppShape.buttonRadius),
                   padding: EdgeInsets.zero,
                 ),
                 child: const Icon(Icons.delete_outline, size: 18),
@@ -565,14 +568,14 @@ class _Pill extends StatelessWidget {
   Widget build(BuildContext context) => Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
       decoration: BoxDecoration(
-        color: const Color(0xFFB8973A).withValues(alpha: 0.08),
+        color: AppColors.goldBright.withOpacity(0.08),
         borderRadius: BorderRadius.circular(20),
       ),
       child: Row(mainAxisSize: MainAxisSize.min, children: [
-        Icon(icon, color: const Color(0xFFB8973A), size: 11),
+        Icon(icon, color: AppColors.goldBright, size: 11),
         const SizedBox(width: 4),
         Text(label,
-            style: const TextStyle(color: Color(0xFFB8973A), fontSize: 10)),
+            style: const TextStyle(color: AppColors.goldBright, fontSize: 10)),
       ]));
 }
 
@@ -582,28 +585,28 @@ class _EmptyState extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Center(
         child: Column(mainAxisSize: MainAxisSize.min, children: [
-          const Icon(Icons.menu_book_outlined, color: Colors.white12, size: 72),
-          const SizedBox(height: 16),
+          const Icon(Icons.menu_book_outlined, color: AppColors.textDisabled, size: 72),
+          const SizedBox(height: AppSpacing.lg),
           const Text('Belum ada buku',
               style: TextStyle(
-                  color: Colors.white38,
+                  color: AppColors.textSecondary,
                   fontSize: 16,
                   fontWeight: FontWeight.w500)),
           const SizedBox(height: 8),
           Text('Tekan tombol "Ajukan Buku" untuk mulai',
               style: TextStyle(
-                  color: Colors.white.withValues(alpha: 0.25), fontSize: 13)),
-          const SizedBox(height: 24),
+                  color: AppColors.textPrimary.withOpacity(0.25), fontSize: 13)),
+          const SizedBox(height: AppSpacing.xxl),
           ElevatedButton.icon(
             onPressed: onAdd,
             icon: const Icon(Icons.add, size: 18),
             label: const Text('Ajukan Buku Pertama'),
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFFB8973A),
-              foregroundColor: Colors.black,
+              backgroundColor: AppColors.goldBright,
+              foregroundColor: AppColors.inkDeep,
               shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(10)),
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+                  borderRadius: AppShape.inputRadius),
+              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xl, vertical: AppSpacing.md),
               elevation: 0,
             ),
           ),
@@ -630,23 +633,23 @@ class _DlgField extends StatelessWidget {
       controller: ctrl,
       keyboardType: keyType,
       maxLines: maxLines,
-      style: const TextStyle(color: Colors.white, fontSize: 14),
+      style: const TextStyle(color: AppColors.textPrimary, fontSize: 14),
       decoration: InputDecoration(
         labelText: label,
         labelStyle: TextStyle(
-            color: Colors.white.withValues(alpha: 0.45), fontSize: 13),
+            color: AppColors.textPrimary.withOpacity(0.45), fontSize: 13),
         prefixIcon:
-            maxLines == 1 ? Icon(icon, color: Colors.white38, size: 18) : null,
+            maxLines == 1 ? Icon(icon, color: AppColors.textSecondary, size: 18) : null,
         filled: true,
-        fillColor: const Color(0xFF0F0F0F),
+        fillColor: AppColors.inkDeep,
         contentPadding:
             const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
         enabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(10),
+            borderRadius: AppShape.inputRadius,
             borderSide: BorderSide(
-                color: const Color(0xFFB8973A).withValues(alpha: 0.2))),
+                color: AppColors.goldBright.withOpacity(0.2))),
         focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(10),
-            borderSide: const BorderSide(color: Color(0xFFB8973A), width: 1.5)),
+            borderRadius: AppShape.inputRadius,
+            borderSide: const BorderSide(color: AppColors.goldBright, width: 1.5)),
       ));
 }

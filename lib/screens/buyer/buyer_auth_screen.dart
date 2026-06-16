@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import '../../viewmodels/buyer/buyer_auth_viewmodel.dart';
 import 'buyer_main_screen.dart';
+import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_spacing.dart';
+import '../../../core/theme/app_shape.dart';
 
 class BuyerAuthScreen extends StatefulWidget {
   const BuyerAuthScreen({super.key});
@@ -102,28 +105,28 @@ class _BuyerAuthScreenState extends State<BuyerAuthScreen>
   void _showSnack(String msg, {bool isError = false}) {
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
       content: Text(msg),
-      backgroundColor: isError ? Colors.red.shade700 : const Color(0xFFB8973A),
+      backgroundColor: isError ? AppColors.error : AppColors.goldBright,
       behavior: SnackBarBehavior.floating,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+      shape: RoundedRectangleBorder(borderRadius: AppShape.inputRadius),
     ));
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF0F0F0F),
+      backgroundColor: AppColors.inkDeep,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios, color: Colors.white, size: 20),
+          icon: const Icon(Icons.arrow_back_ios, color: AppColors.textPrimary, size: 20),
           onPressed: () => Navigator.pop(context),
         ),
         title: Row(children: [
-          const Icon(Icons.person_outline, color: Color(0xFFB8973A), size: 20),
-          const SizedBox(width: 8),
+          const Icon(Icons.person_outline, color: AppColors.goldBright, size: 20),
+          SizedBox(width: AppSpacing.sm),
           const Text('Buyer',
-              style: TextStyle(color: Colors.white, fontWeight: FontWeight.w600)),
+              style: TextStyle(color: AppColors.textPrimary, fontWeight: FontWeight.w600)),
         ]),
       ),
       body: Column(
@@ -136,21 +139,21 @@ class _BuyerAuthScreenState extends State<BuyerAuthScreen>
               height: 46,
               padding: const EdgeInsets.all(4),
               decoration: BoxDecoration(
-                color: const Color(0xFF1A1A1A),
-                borderRadius: BorderRadius.circular(12),
+                color: AppColors.inkSurface,
+                borderRadius: AppShape.cardRadius,
                 border: Border.all(
-                  color: const Color(0xFFB8973A).withValues(alpha: 0.15),
+                  color: AppColors.goldBright.withOpacity(0.15),
                 ),
               ),
               child: TabBar(
                 controller: _tabController,
                 indicatorSize: TabBarIndicatorSize.tab,
                 indicator: BoxDecoration(
-                  color: const Color(0xFFB8973A),
-                  borderRadius: BorderRadius.circular(8),
+                  color: AppColors.goldBright,
+                  borderRadius: BorderRadius.circular(AppShape.subtle),
                 ),
-                labelColor: Colors.black,
-                unselectedLabelColor: Colors.white54,
+                labelColor: AppColors.inkDeep,
+                unselectedLabelColor: AppColors.textSecondary,
                 labelStyle: const TextStyle(
                   fontWeight: FontWeight.w600,
                   fontSize: 14,
@@ -234,20 +237,20 @@ class _BuyerLoginTab extends StatelessWidget {
             const Text(
               'Halo, Pembaca! 📚',
               style: TextStyle(
-                color: Colors.white,
+                color: AppColors.textPrimary,
                 fontSize: 26,
                 fontWeight: FontWeight.w700,
               ),
             ),
-            const SizedBox(height: 8),
+            SizedBox(height: AppSpacing.sm),
             Text(
               'Login untuk mengakses koleksi buku.',
               style: TextStyle(
-                color: Colors.white.withValues(alpha: 0.45),
+                color: AppColors.textPrimary.withOpacity(0.45),
                 fontSize: 14,
               ),
             ),
-            const SizedBox(height: 32),
+            SizedBox(height: AppSpacing.xxl),
             _BuyerField(
               controller: emailCtrl,
               label: 'Email',
@@ -256,7 +259,7 @@ class _BuyerLoginTab extends StatelessWidget {
               validator: (v) =>
                   v == null || !v.contains('@') ? 'Email tidak valid' : null,
             ),
-            const SizedBox(height: 14),
+            SizedBox(height: AppSpacing.md),
             _BuyerField(
               controller: passCtrl,
               label: 'Password',
@@ -267,7 +270,7 @@ class _BuyerLoginTab extends StatelessWidget {
                   obscure
                       ? Icons.visibility_off_outlined
                       : Icons.visibility_outlined,
-                  color: Colors.white38,
+                  color: AppColors.textSecondary,
                   size: 20,
                 ),
                 onPressed: onToggle,
@@ -275,7 +278,7 @@ class _BuyerLoginTab extends StatelessWidget {
               validator: (v) =>
                   v == null || v.length < 6 ? 'Min. 6 karakter' : null,
             ),
-            const SizedBox(height: 28),
+            SizedBox(height: AppSpacing.xxl),
             _BuyerButton(label: 'Login', loading: loading, onPressed: onLogin),
           ],
         ),
@@ -327,21 +330,21 @@ class _BuyerRegisterTab extends StatelessWidget {
             const Text(
               'Daftar Sekarang\n& Mulai Membaca',
               style: TextStyle(
-                color: Colors.white,
+                color: AppColors.textPrimary,
                 fontSize: 24,
                 fontWeight: FontWeight.w700,
                 height: 1.3,
               ),
             ),
-            const SizedBox(height: 8),
+            SizedBox(height: AppSpacing.sm),
             Text(
               'Buat akun buyer dan temukan buku favoritmu.',
               style: TextStyle(
-                color: Colors.white.withValues(alpha: 0.45),
+                color: AppColors.textPrimary.withOpacity(0.45),
                 fontSize: 14,
               ),
             ),
-            const SizedBox(height: 32),
+            SizedBox(height: AppSpacing.xxl),
             _BuyerField(
               controller: nameCtrl,
               label: 'Nama Lengkap',
@@ -349,7 +352,7 @@ class _BuyerRegisterTab extends StatelessWidget {
               validator: (v) =>
                   v == null || v.isEmpty ? 'Nama wajib diisi' : null,
             ),
-            const SizedBox(height: 14),
+            SizedBox(height: AppSpacing.md),
             _BuyerField(
               controller: emailCtrl,
               label: 'Email',
@@ -358,7 +361,7 @@ class _BuyerRegisterTab extends StatelessWidget {
               validator: (v) =>
                   v == null || !v.contains('@') ? 'Email tidak valid' : null,
             ),
-            const SizedBox(height: 14),
+            SizedBox(height: AppSpacing.md),
             _BuyerField(
               controller: phoneCtrl,
               label: 'Nomor HP',
@@ -367,7 +370,7 @@ class _BuyerRegisterTab extends StatelessWidget {
               validator: (v) =>
                   v == null || v.length < 10 ? 'Nomor HP tidak valid' : null,
             ),
-            const SizedBox(height: 14),
+            SizedBox(height: AppSpacing.md),
             _BuyerField(
               controller: passCtrl,
               label: 'Password',
@@ -378,7 +381,7 @@ class _BuyerRegisterTab extends StatelessWidget {
                   obscure
                       ? Icons.visibility_off_outlined
                       : Icons.visibility_outlined,
-                  color: Colors.white38,
+                  color: AppColors.textSecondary,
                   size: 20,
                 ),
                 onPressed: onTogglePass,
@@ -386,7 +389,7 @@ class _BuyerRegisterTab extends StatelessWidget {
               validator: (v) =>
                   v == null || v.length < 6 ? 'Min. 6 karakter' : null,
             ),
-            const SizedBox(height: 14),
+            SizedBox(height: AppSpacing.md),
             _BuyerField(
               controller: confirmCtrl,
               label: 'Konfirmasi Password',
@@ -397,7 +400,7 @@ class _BuyerRegisterTab extends StatelessWidget {
                   confirmObscure
                       ? Icons.visibility_off_outlined
                       : Icons.visibility_outlined,
-                  color: Colors.white38,
+                  color: AppColors.textSecondary,
                   size: 20,
                 ),
                 onPressed: onToggleConfirm,
@@ -405,7 +408,7 @@ class _BuyerRegisterTab extends StatelessWidget {
               validator: (v) =>
                   v != passRef.text ? 'Password tidak cocok' : null,
             ),
-            const SizedBox(height: 28),
+            SizedBox(height: AppSpacing.xxl),
             _BuyerButton(
                 label: 'Daftar', loading: loading, onPressed: onRegister),
           ],
@@ -440,35 +443,35 @@ class _BuyerField extends StatelessWidget {
       controller: controller,
       obscureText: obscure,
       keyboardType: keyboardType,
-      style: const TextStyle(color: Colors.white, fontSize: 15),
+      style: const TextStyle(color: AppColors.textPrimary, fontSize: 15),
       validator: validator,
       decoration: InputDecoration(
         labelText: label,
         labelStyle: TextStyle(
-            color: Colors.white.withValues(alpha: 0.45), fontSize: 14),
-        prefixIcon: Icon(icon, color: Colors.white38, size: 20),
+            color: AppColors.textPrimary.withOpacity(0.45), fontSize: 14),
+        prefixIcon: Icon(icon, color: AppColors.textSecondary, size: 20),
         suffixIcon: suffixIcon,
         filled: true,
-        fillColor: const Color(0xFF1A1A1A),
+        fillColor: AppColors.inkSurface,
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: AppShape.inputRadius,
           borderSide: BorderSide(
-              color: const Color(0xFFB8973A).withValues(alpha: 0.15)),
+              color: AppColors.goldBright.withOpacity(0.15)),
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: Color(0xFFB8973A), width: 1.5),
+          borderRadius: AppShape.inputRadius,
+          borderSide: const BorderSide(color: AppColors.goldBright, width: 1.5),
         ),
         errorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: BorderSide(color: Colors.red.shade400),
+          borderRadius: AppShape.inputRadius,
+          borderSide: BorderSide(color: AppColors.error),
         ),
         focusedErrorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: BorderSide(color: Colors.red.shade400, width: 1.5),
+          borderRadius: AppShape.inputRadius,
+          borderSide: BorderSide(color: AppColors.error, width: 1.5),
         ),
         contentPadding:
-            const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+            EdgeInsets.symmetric(horizontal: AppSpacing.lg, vertical: AppSpacing.lg),
       ),
     );
   }
@@ -484,18 +487,18 @@ class _DemoHint extends StatelessWidget {
       margin: const EdgeInsets.symmetric(horizontal: 28, vertical: 4),
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
       decoration: BoxDecoration(
-        color: const Color(0xFFB8973A).withValues(alpha: 0.08),
-        borderRadius: BorderRadius.circular(10),
+        color: AppColors.goldBright.withOpacity(0.08),
+        borderRadius: AppShape.inputRadius,
         border:
-            Border.all(color: const Color(0xFFB8973A).withValues(alpha: 0.25)),
+            Border.all(color: AppColors.goldBright.withOpacity(0.25)),
       ),
       child: Row(
         children: [
-          const Icon(Icons.info_outline, color: Color(0xFFB8973A), size: 16),
-          const SizedBox(width: 8),
+          const Icon(Icons.info_outline, color: AppColors.goldBright, size: 16),
+          SizedBox(width: AppSpacing.sm),
           Expanded(
             child: Text(text,
-                style: const TextStyle(color: Color(0xFFB8973A), fontSize: 12)),
+                style: const TextStyle(color: AppColors.goldBright, fontSize: 12)),
           ),
         ],
       ),
@@ -519,12 +522,12 @@ class _BuyerButton extends StatelessWidget {
       child: ElevatedButton(
         onPressed: loading ? null : onPressed,
         style: ElevatedButton.styleFrom(
-          backgroundColor: const Color(0xFFB8973A),
-          foregroundColor: Colors.black,
+          backgroundColor: AppColors.goldBright,
+          foregroundColor: AppColors.inkDeep,
           disabledBackgroundColor:
-              const Color(0xFFB8973A).withValues(alpha: 0.4),
+              AppColors.goldBright.withOpacity(0.4),
           shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+              RoundedRectangleBorder(borderRadius: AppShape.buttonRadius),
           elevation: 0,
         ),
         child: loading
@@ -532,7 +535,7 @@ class _BuyerButton extends StatelessWidget {
                 width: 22,
                 height: 22,
                 child: CircularProgressIndicator(
-                    color: Colors.black, strokeWidth: 2.5))
+                    color: AppColors.inkDeep, strokeWidth: 2.5))
             : Text(label,
                 style:
                     const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),

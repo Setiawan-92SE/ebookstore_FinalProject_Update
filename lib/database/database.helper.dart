@@ -13,7 +13,7 @@ class DatabaseHelper {
 
   static Database? _database;
   static const String _dbName = 'ebookstore.db';
-  static const int _dbVersion = 3;
+  static const int _dbVersion = 5;
 
   // Tables
   static const String tableBooks = 'books';
@@ -44,12 +44,13 @@ class DatabaseHelper {
   }
 
   Future<void> _onUpgrade(Database db, int old, int nv) async {
+    // Drop child tables before parents (FK order)
     for (final t in [
       tableOrders,
       tableCart,
       tableWishlist,
-      tableUsers,
       tableBooks,
+      tableUsers,
       tableCategories
     ]) {
       await db.execute('DROP TABLE IF EXISTS $t');
@@ -59,35 +60,75 @@ class DatabaseHelper {
   }
 
   Future<void> _createAllTables(Database db) async {
-    await db.execute('''CREATE TABLE $tableCategories (
-      id INTEGER PRIMARY KEY AUTOINCREMENT, nama TEXT NOT NULL UNIQUE,
-      deskripsi TEXT, is_active INTEGER NOT NULL DEFAULT 1)''');
+    await db.execute('PRAGMA foreign_keys = ON');
 
-    await db.execute('''CREATE TABLE $tableBooks (
-      id INTEGER PRIMARY KEY AUTOINCREMENT, judul TEXT NOT NULL,
-      penulis TEXT NOT NULL, kategori TEXT NOT NULL, harga REAL NOT NULL DEFAULT 0,
-      deskripsi TEXT NOT NULL, cover_url TEXT, stok INTEGER NOT NULL DEFAULT 0,
-      status TEXT NOT NULL DEFAULT 'pending', seller_id INTEGER)''');
+    // ── 1. Parent tables (no FK dependencies) ──────────────────────────────
+    await db.execute('''CREATE TABLE $tableCategories (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      nama TEXT NOT NULL UNIQUE,
+      deskripsi TEXT,
+      is_active INTEGER NOT NULL DEFAULT 1
+    )''');
 
     await db.execute('''CREATE TABLE $tableUsers (
-      id INTEGER PRIMARY KEY AUTOINCREMENT, nama TEXT NOT NULL,
-      email TEXT NOT NULL UNIQUE, phone TEXT NOT NULL, password TEXT NOT NULL,
-      role TEXT NOT NULL DEFAULT 'buyer', is_active INTEGER NOT NULL DEFAULT 1)''');
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      nama TEXT NOT NULL,
+      email TEXT NOT NULL UNIQUE,
+      phone TEXT NOT NULL,
+      password TEXT NOT NULL,
+      role TEXT NOT NULL DEFAULT 'buyer',
+      is_active INTEGER NOT NULL DEFAULT 1
+    )''');
 
+    // ── 2. books (FK → categories, users) ─────────────────────────────────
+    await db.execute('''CREATE TABLE $tableBooks (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      judul TEXT NOT NULL,
+      penulis TEXT NOT NULL,
+      kategori TEXT NOT NULL REFERENCES $tableCategories(nama)
+        ON DELETE RESTRICT ON UPDATE CASCADE,
+      harga REAL NOT NULL DEFAULT 0,
+      deskripsi TEXT NOT NULL,
+      cover_url TEXT,
+      stok INTEGER NOT NULL DEFAULT 0,
+      status TEXT NOT NULL DEFAULT 'pending',
+      seller_id INTEGER REFERENCES $tableUsers(id)
+        ON DELETE SET NULL ON UPDATE CASCADE
+    )''');
+
+    // ── 3. Junction tables (FK → users, books) ────────────────────────────
     await db.execute('''CREATE TABLE $tableWishlist (
-      id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL,
-      book_id INTEGER NOT NULL, UNIQUE(user_id, book_id))''');
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      user_id INTEGER NOT NULL REFERENCES $tableUsers(id)
+        ON DELETE CASCADE ON UPDATE CASCADE,
+      book_id INTEGER NOT NULL REFERENCES $tableBooks(id)
+        ON DELETE CASCADE ON UPDATE CASCADE,
+      UNIQUE(user_id, book_id)
+    )''');
 
     await db.execute('''CREATE TABLE $tableCart (
-      id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL,
-      book_id INTEGER NOT NULL, qty INTEGER NOT NULL DEFAULT 1,
-      UNIQUE(user_id, book_id))''');
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      user_id INTEGER NOT NULL REFERENCES $tableUsers(id)
+        ON DELETE CASCADE ON UPDATE CASCADE,
+      book_id INTEGER NOT NULL REFERENCES $tableBooks(id)
+        ON DELETE CASCADE ON UPDATE CASCADE,
+      qty INTEGER NOT NULL DEFAULT 1,
+      UNIQUE(user_id, book_id)
+    )''');
 
+    // ── 4. orders (FK → users, books) ─────────────────────────────────────
     await db.execute('''CREATE TABLE $tableOrders (
-      id INTEGER PRIMARY KEY AUTOINCREMENT, buyer_id INTEGER NOT NULL,
-      book_id INTEGER NOT NULL, qty INTEGER NOT NULL DEFAULT 1,
-      total REAL NOT NULL DEFAULT 0, status TEXT NOT NULL DEFAULT 'pending',
-      created_at TEXT NOT NULL)''');
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      buyer_id INTEGER NOT NULL REFERENCES $tableUsers(id)
+        ON DELETE RESTRICT ON UPDATE CASCADE,
+      book_id INTEGER NOT NULL REFERENCES $tableBooks(id)
+        ON DELETE RESTRICT ON UPDATE CASCADE,
+      qty INTEGER NOT NULL DEFAULT 1,
+      total REAL NOT NULL DEFAULT 0,
+      status TEXT NOT NULL DEFAULT 'pending',
+      payment_status TEXT NOT NULL DEFAULT 'belum_bayar',
+      created_at TEXT NOT NULL
+    )''');
   }
 
   Future<void> _insertSeedData(Database db) async {
@@ -263,7 +304,11 @@ class DatabaseHelper {
 
   Future<int> deleteCategory(int id) async {
     final db = await database;
-    return await db.delete(tableCategories, where: 'id = ?', whereArgs: [id]);
+    try {
+      return await db.delete(tableCategories, where: 'id = ?', whereArgs: [id]);
+    } catch (e) {
+      return -1; // FK constraint violation
+    }
   }
 
   // ── BOOKS ─────────────────────────────────────────────────────────────────
@@ -334,7 +379,11 @@ class DatabaseHelper {
 
   Future<int> deleteBook(int id) async {
     final db = await database;
-    return await db.delete(tableBooks, where: 'id = ?', whereArgs: [id]);
+    try {
+      return await db.delete(tableBooks, where: 'id = ?', whereArgs: [id]);
+    } catch (e) {
+      return -1; // FK constraint violation (e.g. book has orders)
+    }
   }
 
   Future<int> countBooks({String? status}) async {
@@ -360,10 +409,20 @@ class DatabaseHelper {
         where: 'id = ?', whereArgs: [userId]);
   }
 
+  Future<int> updateUser(User user) async {
+    final db = await database;
+    return await db.update(tableUsers, user.toMap()..remove('id'),
+        where: 'id = ?', whereArgs: [user.id]);
+  }
+
   /// ✅ Hapus user (Admin)
   Future<int> deleteUser(int userId) async {
     final db = await database;
-    return await db.delete(tableUsers, where: 'id = ?', whereArgs: [userId]);
+    try {
+      return await db.delete(tableUsers, where: 'id = ?', whereArgs: [userId]);
+    } catch (e) {
+      return -1; // FK constraint violation (e.g. user has orders)
+    }
   }
 
   Future<int> countUsers({String? role}) async {
@@ -467,14 +526,28 @@ class DatabaseHelper {
       'qty': qty,
       'total': total,
       'status': 'pending',
+      'payment_status': 'belum_bayar',
       'created_at': DateTime.now().toIso8601String(),
     });
+  }
+
+  Future<int> updatePaymentStatus(int orderId, String paymentStatus) async {
+    final db = await database;
+    return await db.update(tableOrders, {'payment_status': paymentStatus},
+        where: 'id = ?', whereArgs: [orderId]);
+  }
+
+  Future<int> updatePaymentAndStatus(int orderId, String paymentStatus, String status) async {
+    final db = await database;
+    return await db.update(tableOrders, {'payment_status': paymentStatus, 'status': status},
+        where: 'id = ?', whereArgs: [orderId]);
   }
 
   Future<List<Map<String, dynamic>>> getOrdersByBuyer(int buyerId) async {
     final db = await database;
     return await db.rawQuery('''
-      SELECT o.*, b.judul as book_judul FROM $tableOrders o
+      SELECT o.*, b.judul as book_judul, b.harga as book_harga, b.penulis as book_penulis
+      FROM $tableOrders o
       INNER JOIN $tableBooks b ON o.book_id = b.id
       WHERE o.buyer_id = ? ORDER BY o.created_at DESC''', [buyerId]);
   }
@@ -482,7 +555,8 @@ class DatabaseHelper {
   Future<List<Map<String, dynamic>>> getOrdersBySeller(int sellerId) async {
     final db = await database;
     return await db.rawQuery('''
-      SELECT o.*, b.judul as book_judul, u.nama as buyer_name
+      SELECT o.*, b.judul as book_judul, b.harga as book_harga, b.penulis as book_penulis,
+             u.nama as buyer_name, u.email as buyer_email, u.phone as buyer_phone
       FROM $tableOrders o
       INNER JOIN $tableBooks b ON o.book_id = b.id
       INNER JOIN $tableUsers u ON o.buyer_id = u.id

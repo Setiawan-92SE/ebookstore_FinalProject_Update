@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import '../models/book.dart';
 import 'book_form_screen.dart';
+import '../core/theme/app_colors.dart';
+import '../core/theme/app_spacing.dart';
+import '../core/theme/app_shape.dart';
 
 /// Layar Detail Buku — menampilkan informasi lengkap satu buku
 class BookDetailScreen extends StatelessWidget {
@@ -12,15 +15,15 @@ class BookDetailScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF0F0F0F),
+      backgroundColor: AppColors.inkDeep,
       body: CustomScrollView(
         slivers: [
           // Header dengan cover buku
           SliverAppBar(
-            backgroundColor: const Color(0xFF0F0F0F),
+            backgroundColor: AppColors.inkDeep,
             expandedHeight: 280,
             pinned: true,
-            foregroundColor: Colors.white,
+            foregroundColor: AppColors.textPrimary,
             flexibleSpace: FlexibleSpaceBar(
               background: Container(
                 decoration: BoxDecoration(
@@ -39,11 +42,11 @@ class BookDetailScreen extends StatelessWidget {
                         width: 120,
                         height: 160,
                         decoration: BoxDecoration(
-                          color: Colors.white.withOpacity(0.15),
+                          color: AppColors.textPrimary.withOpacity(0.15),
                           borderRadius: BorderRadius.circular(8),
                           boxShadow: [
                             BoxShadow(
-                              color: Colors.black.withOpacity(0.4),
+                              color: AppColors.inkDeep.withOpacity(0.4),
                               blurRadius: 20,
                               offset: const Offset(0, 10),
                             ),
@@ -53,7 +56,7 @@ class BookDetailScreen extends StatelessWidget {
                           child: Text(
                             book.judul.substring(0, 1).toUpperCase(),
                             style: const TextStyle(
-                              color: Colors.white,
+                              color: AppColors.textPrimary,
                               fontSize: 48,
                               fontWeight: FontWeight.bold,
                               fontFamily: 'serif',
@@ -93,7 +96,7 @@ class BookDetailScreen extends StatelessWidget {
                 Text(
                   book.judul,
                   style: const TextStyle(
-                    color: Colors.white,
+                    color: AppColors.textPrimary,
                     fontSize: 24,
                     fontWeight: FontWeight.bold,
                     fontFamily: 'serif',
@@ -103,7 +106,7 @@ class BookDetailScreen extends StatelessWidget {
                 Text(
                   book.penulis,
                   style: const TextStyle(
-                    color: Color(0xFFB8973A),
+                    color: AppColors.goldBright,
                     fontSize: 16,
                   ),
                 ),
@@ -116,7 +119,7 @@ class BookDetailScreen extends StatelessWidget {
                     _buildBadge(book.kategori),
                     _buildBadge(
                       book.stok > 0 ? 'Tersedia' : 'Habis',
-                      color: book.stok > 0 ? Colors.green : Colors.red,
+                      color: book.stok > 0 ? AppColors.success : AppColors.error,
                     ),
                   ],
                 ),
@@ -132,7 +135,7 @@ class BookDetailScreen extends StatelessWidget {
                         Icons.sell_outlined,
                       ),
                     ),
-                    const SizedBox(width: 12),
+                    const SizedBox(width: AppSpacing.md),
                     Expanded(
                       child: _buildInfoCard(
                         'Stok',
@@ -147,7 +150,7 @@ class BookDetailScreen extends StatelessWidget {
                 const Text(
                   'DESKRIPSI',
                   style: TextStyle(
-                    color: Color(0xFFB8973A),
+                    color: AppColors.goldBright,
                     fontSize: 12,
                     fontWeight: FontWeight.bold,
                     letterSpacing: 1.5,
@@ -157,7 +160,7 @@ class BookDetailScreen extends StatelessWidget {
                 Text(
                   book.deskripsi,
                   style: const TextStyle(
-                    color: Colors.white70,
+                    color: AppColors.textPrimary,
                     fontSize: 15,
                     height: 1.6,
                   ),
@@ -170,10 +173,10 @@ class BookDetailScreen extends StatelessWidget {
                   child: ElevatedButton.icon(
                     onPressed: () {},
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFFB8973A),
-                      foregroundColor: Colors.black,
+                      backgroundColor: AppColors.goldBright,
+                      foregroundColor: AppColors.inkDeep,
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: AppShape.buttonRadius,
                       ),
                     ),
                     icon: const Icon(Icons.shopping_cart_outlined),
@@ -195,7 +198,7 @@ class BookDetailScreen extends StatelessWidget {
   }
 
   Widget _buildBadge(String label, {Color? color}) {
-    final c = color ?? const Color(0xFFB8973A);
+    final c = color ?? AppColors.goldBright;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
       decoration: BoxDecoration(
@@ -209,26 +212,26 @@ class BookDetailScreen extends StatelessWidget {
 
   Widget _buildInfoCard(String label, String value, IconData icon) {
     return Container(
-      padding: const EdgeInsets.all(16),
+      padding: EdgeInsets.all(AppSpacing.lg),
       decoration: BoxDecoration(
-        color: const Color(0xFF1A1A1A),
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: Colors.white10),
+        color: AppColors.inkSurface,
+        borderRadius: AppShape.cardRadius,
+        border: Border.all(color: AppColors.textPrimary.withOpacity(0.1)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(icon, color: const Color(0xFFB8973A), size: 20),
+          Icon(icon, color: AppColors.goldBright, size: 20),
           const SizedBox(height: 8),
           Text(
             label,
-            style: const TextStyle(color: Colors.white38, fontSize: 12),
+            style: const TextStyle(color: AppColors.textSecondary, fontSize: 12),
           ),
           const SizedBox(height: 4),
           Text(
             value,
             style: const TextStyle(
-              color: Colors.white,
+              color: AppColors.textPrimary,
               fontSize: 15,
               fontWeight: FontWeight.bold,
             ),

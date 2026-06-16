@@ -3,6 +3,9 @@ import '../../models/book.dart';
 import '../../models/user.dart';
 import '../../viewmodels/buyer/buyer_home_viewmodel.dart';
 import 'buyer_book_detail_screen.dart';
+import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_spacing.dart';
+import '../../../core/theme/app_shape.dart';
 
 /// BuyerHomeScreen — Halaman utama buyer
 /// Path: lib/screens/buyer/buyer_home_screen.dart
@@ -49,14 +52,14 @@ class _BuyerHomeScreenState extends State<BuyerHomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF0F0F0F),
+      backgroundColor: AppColors.inkDeep,
       body: SafeArea(
         child: _viewModel.loading
             ? const Center(
-                child: CircularProgressIndicator(color: Color(0xFFB8973A)))
+                child: CircularProgressIndicator(color: AppColors.goldBright))
             : RefreshIndicator(
-                color: const Color(0xFFB8973A),
-                backgroundColor: const Color(0xFF1A1A1A),
+                color: AppColors.goldBright,
+                backgroundColor: AppColors.inkSurface,
                 onRefresh: _viewModel.loadBooks,
                 child: ListView(
                   padding: const EdgeInsets.fromLTRB(0, 0, 0, 16),
@@ -72,7 +75,7 @@ class _BuyerHomeScreenState extends State<BuyerHomeScreen> {
                               Text(
                                 'Halo, ${widget.currentUser.nama.split(' ').first} ',
                                 style: const TextStyle(
-                                  color: Colors.white,
+                                  color: AppColors.textPrimary,
                                   fontSize: 20,
                                   fontWeight: FontWeight.w700,
                                 ),
@@ -81,7 +84,7 @@ class _BuyerHomeScreenState extends State<BuyerHomeScreen> {
                               Text(
                                 'Temukan buku favoritmu hari ini',
                                 style: TextStyle(
-                                  color: Colors.white.withValues(alpha: 0.4),
+                                  color: AppColors.textPrimary.withOpacity(0.4),
                                   fontSize: 13,
                                 ),
                               ),
@@ -92,7 +95,7 @@ class _BuyerHomeScreenState extends State<BuyerHomeScreen> {
                         ],
                       ),
                     ),
-                    const SizedBox(height: 20),
+                    SizedBox(height: AppSpacing.xl),
                     // Search bar
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 24),
@@ -100,18 +103,18 @@ class _BuyerHomeScreenState extends State<BuyerHomeScreen> {
                         controller: _searchCtrl,
                         onChanged: _search,
                         style:
-                            const TextStyle(color: Colors.white, fontSize: 14),
+                            const TextStyle(color: AppColors.textPrimary, fontSize: 14),
                         decoration: InputDecoration(
                           hintText: 'Cari judul atau penulis...',
                           hintStyle: TextStyle(
-                              color: Colors.white.withValues(alpha: 0.3),
+                              color: AppColors.textPrimary.withOpacity(0.3),
                               fontSize: 14),
                           prefixIcon: const Icon(Icons.search,
-                              color: Colors.white38, size: 20),
+                              color: AppColors.textSecondary, size: 20),
                           suffixIcon: _searchCtrl.text.isNotEmpty
                               ? IconButton(
                                   icon: const Icon(Icons.close,
-                                      color: Colors.white38, size: 18),
+                                      color: AppColors.textSecondary, size: 18),
                                   onPressed: () {
                                     _searchCtrl.clear();
                                     _viewModel.loadBooks();
@@ -119,25 +122,25 @@ class _BuyerHomeScreenState extends State<BuyerHomeScreen> {
                                 )
                               : null,
                           filled: true,
-                          fillColor: const Color(0xFF1A1A1A),
+                          fillColor: AppColors.inkSurface,
                           contentPadding: const EdgeInsets.symmetric(
                               horizontal: 16, vertical: 12),
                           enabledBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(12),
+                            borderRadius: AppShape.inputRadius,
                             borderSide: BorderSide(
-                              color: const Color(0xFFB8973A)
-                                  .withValues(alpha: 0.2),
+                              color: AppColors.goldBright
+                                  .withOpacity(0.2),
                             ),
                           ),
                           focusedBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(12),
+                            borderRadius: AppShape.inputRadius,
                             borderSide: const BorderSide(
-                                color: Color(0xFFB8973A), width: 1.5),
+                                color: AppColors.goldBright, width: 1.5),
                           ),
                         ),
                       ),
                     ),
-                    const SizedBox(height: 28),
+                    SizedBox(height: AppSpacing.xxl),
                     // Featured carousel
                     if (_viewModel.featured.isNotEmpty && _searchCtrl.text.isEmpty) ...[
                       Padding(
@@ -147,7 +150,7 @@ class _BuyerHomeScreenState extends State<BuyerHomeScreen> {
                           onSeeAll: () => widget.onTabChange(1),
                         ),
                       ),
-                      const SizedBox(height: 14),
+                      SizedBox(height: AppSpacing.md),
                       SizedBox(
                         height: 210,
                         child: ListView.separated(
@@ -162,7 +165,7 @@ class _BuyerHomeScreenState extends State<BuyerHomeScreen> {
                           ),
                         ),
                       ),
-                      const SizedBox(height: 28),
+                      SizedBox(height: AppSpacing.xxl),
                     ],
                     // All books
                     Padding(
@@ -173,7 +176,7 @@ class _BuyerHomeScreenState extends State<BuyerHomeScreen> {
                             : 'Hasil Pencarian',
                       ),
                     ),
-                    const SizedBox(height: 14),
+                    SizedBox(height: AppSpacing.md),
                     if (_viewModel.allBooks.isEmpty)
                       const Padding(
                         padding: EdgeInsets.all(40),
@@ -181,7 +184,7 @@ class _BuyerHomeScreenState extends State<BuyerHomeScreen> {
                           child: Text(
                             'Buku tidak ditemukan',
                             style:
-                                TextStyle(color: Colors.white38, fontSize: 14),
+                                TextStyle(color: AppColors.textSecondary, fontSize: 14),
                           ),
                         ),
                       )
@@ -191,7 +194,7 @@ class _BuyerHomeScreenState extends State<BuyerHomeScreen> {
                         physics: const NeverScrollableScrollPhysics(),
                         padding: const EdgeInsets.symmetric(horizontal: 24),
                         itemCount: _viewModel.allBooks.length,
-                        separatorBuilder: (_, __) => const SizedBox(height: 12),
+                        separatorBuilder: (_, __) => SizedBox(height: AppSpacing.md),
                         itemBuilder: (ctx, i) => _BookListTile(
                           book: _viewModel.allBooks[i],
                           onTap: () => _toDetail(_viewModel.allBooks[i]),
@@ -222,7 +225,7 @@ class _WishlistBtn extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => IconButton(
-        icon: const Icon(Icons.favorite_border, color: Color(0xFFB8973A)),
+        icon: const Icon(Icons.favorite_border, color: AppColors.goldBright),
         onPressed: () {},
       );
 }
@@ -238,7 +241,7 @@ class _SectionHeader extends StatelessWidget {
           Text(
             title,
             style: const TextStyle(
-              color: Colors.white,
+              color: AppColors.textPrimary,
               fontSize: 16,
               fontWeight: FontWeight.w600,
             ),
@@ -249,7 +252,7 @@ class _SectionHeader extends StatelessWidget {
               onTap: onSeeAll,
               child: const Text(
                 'Lihat Semua',
-                style: TextStyle(color: Color(0xFFB8973A), fontSize: 13),
+                style: TextStyle(color: AppColors.goldBright, fontSize: 13),
               ),
             ),
         ],
@@ -271,10 +274,10 @@ class _FeaturedCard extends StatelessWidget {
       child: Container(
         width: 140,
         decoration: BoxDecoration(
-          color: const Color(0xFF1A1A1A),
-          borderRadius: BorderRadius.circular(14),
+          color: AppColors.inkSurface,
+          borderRadius: AppShape.inputRadius,
           border: Border.all(
-              color: const Color(0xFFB8973A).withValues(alpha: 0.15)),
+              color: AppColors.goldBright.withOpacity(0.15)),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -282,13 +285,13 @@ class _FeaturedCard extends StatelessWidget {
             Container(
               height: 120,
               decoration: BoxDecoration(
-                color: const Color(0xFFB8973A).withValues(alpha: 0.1),
+                color: AppColors.goldBright.withOpacity(0.1),
                 borderRadius:
-                    const BorderRadius.vertical(top: Radius.circular(14)),
+                    const BorderRadius.vertical(top: Radius.circular(4)),
               ),
               child: const Center(
                 child:
-                    Icon(Icons.menu_book, color: Color(0xFFB8973A), size: 44),
+                    Icon(Icons.menu_book, color: AppColors.goldBright, size: 44),
               ),
             ),
             Padding(
@@ -299,7 +302,7 @@ class _FeaturedCard extends StatelessWidget {
                   Text(
                     book.judul,
                     style: const TextStyle(
-                      color: Colors.white,
+                      color: AppColors.textPrimary,
                       fontSize: 13,
                       fontWeight: FontWeight.w600,
                     ),
@@ -310,7 +313,7 @@ class _FeaturedCard extends StatelessWidget {
                   Text(
                     'Rp ${_fmt(book.harga.toInt())}',
                     style: const TextStyle(
-                      color: Color(0xFFB8973A),
+                      color: AppColors.goldBright,
                       fontSize: 12,
                       fontWeight: FontWeight.w700,
                     ),
@@ -347,12 +350,12 @@ class _BookListTile extends StatelessWidget {
   Widget build(BuildContext context) => GestureDetector(
         onTap: onTap,
         child: Container(
-          padding: const EdgeInsets.all(14),
+          padding: EdgeInsets.all(AppSpacing.md),
           decoration: BoxDecoration(
-            color: const Color(0xFF1A1A1A),
-            borderRadius: BorderRadius.circular(12),
+            color: AppColors.inkSurface,
+            borderRadius: AppShape.inputRadius,
             border: Border.all(
-                color: const Color(0xFFB8973A).withValues(alpha: 0.12)),
+                color: AppColors.goldBright.withOpacity(0.12)),
           ),
           child: Row(
             children: [
@@ -360,13 +363,13 @@ class _BookListTile extends StatelessWidget {
                 width: 52,
                 height: 52,
                 decoration: BoxDecoration(
-                  color: const Color(0xFFB8973A).withValues(alpha: 0.1),
-                  borderRadius: BorderRadius.circular(10),
+                  color: AppColors.goldBright.withOpacity(0.1),
+                  borderRadius: AppShape.inputRadius,
                 ),
                 child: const Icon(Icons.menu_book_outlined,
-                    color: Color(0xFFB8973A), size: 26),
+                    color: AppColors.goldBright, size: 26),
               ),
-              const SizedBox(width: 14),
+              SizedBox(width: AppSpacing.md),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -374,7 +377,7 @@ class _BookListTile extends StatelessWidget {
                     Text(
                       book.judul,
                       style: const TextStyle(
-                        color: Colors.white,
+                        color: AppColors.textPrimary,
                         fontSize: 14,
                         fontWeight: FontWeight.w600,
                       ),
@@ -384,7 +387,7 @@ class _BookListTile extends StatelessWidget {
                     Text(
                       book.penulis,
                       style: TextStyle(
-                        color: Colors.white.withValues(alpha: 0.45),
+                        color: AppColors.textPrimary.withOpacity(0.45),
                         fontSize: 12,
                       ),
                     ),
@@ -396,13 +399,13 @@ class _BookListTile extends StatelessWidget {
                               horizontal: 8, vertical: 2),
                           decoration: BoxDecoration(
                             color:
-                                const Color(0xFFB8973A).withValues(alpha: 0.12),
+                                AppColors.goldBright.withOpacity(0.12),
                             borderRadius: BorderRadius.circular(20),
                           ),
                           child: Text(
                             book.kategori,
                             style: const TextStyle(
-                              color: Color(0xFFB8973A),
+                              color: AppColors.goldBright,
                               fontSize: 10,
                             ),
                           ),
@@ -411,7 +414,7 @@ class _BookListTile extends StatelessWidget {
                         Text(
                           'Rp ${_fmt(book.harga.toInt())}',
                           style: const TextStyle(
-                            color: Colors.white,
+                            color: AppColors.textPrimary,
                             fontSize: 13,
                             fontWeight: FontWeight.w700,
                           ),
